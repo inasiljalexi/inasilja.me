@@ -846,3 +846,14 @@ html.no-math-script .name-fancy {
     font-size: 0.6rem;
     pointer-events: none;
 }
+
+/* Rechtsseiten (Impressum/Datenschutz, DE+EN) – klein & dezent, aber gut lesbar (v008) */
+.legal-page { font-size: 13px; line-height: 1.6; color: #c9c9d2; padding: 2rem 1.25rem; margin-top: 100px; }
+.legal-page h1 { font-size: 1.6rem; margin: 0 0 1.25rem; }
+.legal-page h2 { font-size: 1rem; margin: 1.6rem 0 0.5rem; text-shadow: 0 0 6px var(--secondary-color); }
+.legal-page p, .legal-page ul, .legal-page li { font-size: 13px; line-height: 1.6; color: #c9c9d2; text-shadow: none; }
+.legal-page p, .legal-page ul { margin: 0 0 0.9rem; }
+.legal-page strong { font-size: 1em; margin: 0; text-shadow: none; }
+.legal-page .legal-translation-note { font-size: 12px; }
+.legal-page .legal-small { font-size: 12px; color: #b4b4be; margin-top: 1.4rem; }
+.legal-page em { font-size: 12px; color: #b4b4be; }
