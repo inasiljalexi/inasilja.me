@@ -47,7 +47,8 @@
         "fallback": "https://www.inasilja.me/assets/icons/onlyfans_logo.svg"
       },
       "alt": "Ina Silja's OnlyFans – exclusive content for fans with gaming, art and more",
-      "class": "onlyfans-icon primary-socials-icon"
+      "class": "onlyfans-icon primary-socials-icon",
+      "ageBadge": "18+"
     },
     {
       "url": "https://x.com/Cilexiella",
@@ -97,7 +98,8 @@
       },
       "alt": "Ina Silja's OnlyFans profile – exclusive content and personal insights",
       "class": "social-icon",
-      "extraClass": "onlyfans"
+      "extraClass": "onlyfans",
+      "ageBadge": "18+"
     },
     {
       "url": "https://www.snapchat.com/@inasiljastella",

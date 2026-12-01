@@ -128,6 +128,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <a href="${social.url}" target="_blank" rel="noopener noreferrer">
                             <img src="${iconSrc}" alt="${social.alt}" class="${social.class || ''}">
                             ${social.badge ? `<span class="new-badge">${social.badge}</span>` : ''}
+                            ${social.ageBadge ? `<span class="age-badge age-badge-corner" aria-label="${SITE_LANG === 'en' ? 'Adults only' : 'Nur ab 18'}">${social.ageBadge}</span>` : ''}
                         </a>
                     `;
                 }
@@ -213,6 +214,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <a href="${button.url}" class="social-link ${button.extraClass || ''}" target="_blank" rel="noopener noreferrer">
                             <img src="${iconSrc}" alt="${button.alt}" class="${button.class || 'social-icon'}">
                             <span>${button.label}</span>
+                            ${button.ageBadge ? `<span class="age-badge" aria-label="${SITE_LANG === 'en' ? 'Adults only' : 'Nur ab 18'}">${button.ageBadge}</span>` : ''}
                             ${button.badge ? `<span class="new-badge">${button.badge}</span>` : ''}
                         </a>
                     `;
