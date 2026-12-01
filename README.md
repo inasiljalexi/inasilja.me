@@ -68,10 +68,26 @@ inasilja.me/
 - Assets sind kategorisiert: Fonts stammen von [https://gwfh.mranftl.com/fonts/comic-neue?subsets=latin](https://gwfh.mranftl.com/fonts/comic-neue?subsets=latin) (Google Webfonts Helper, für optimierte .woff2-Dateien).  
 - Alle Bilder liegen seit v007 lokal in `/assets/images/` als WebP (kein Cloudinary mehr nötig). Der `__CLD__`-Platzhalter in `config-loader.js` funktioniert weiterhin, falls du ein Bild doch mal über Cloudinary laden willst.  
 
+## Zweisprachig: Deutsch & Englisch (seit v008)
+Die deutsche Seite bleibt unverändert an der Wurzel, die englische liegt im Unterordner `/en/` (gleiches Repo, gleiche Domain):
+
+| Deutsch | Englisch |
+|---|---|
+| `/` (`index.html`) | `/en/` (`en/index.html`) |
+| `/impressum` (`impressum.html`) | `/en/imprint` (`en/imprint.html`) |
+| `/datenschutz` (`datenschutz.html`) | `/en/privacy` (`en/privacy.html`) |
+
+- `config-loader.js` erkennt die Sprache an `<html lang="…">` und lädt bei Englisch `en/config.json` und `en/partials/*.html`. Bilder, Icons, CSS und JS werden von beiden Sprachen gemeinsam genutzt.
+- **Text ändern?** Immer beide Fassungen anpassen: `partials/x.html` **und** `en/partials/x.html` (bzw. `config.json` **und** `en/config.json`).
+- **Sprachumschalter** DE ✦ EN oben rechts (`.lang-switch` in `css/styles.css`). Auf der Startseite nimmt er den gerade sichtbaren Abschnitt mit (z. B. `/en/#talente`).
+- **SEO:** `hreflang`-Links (de, en, x-default = Deutsch) in jedem `<head>`, dazu `sitemap.xml` und `robots.txt`.
+- Neue Section? Zusätzlich `en/partials/` und `en/config.json > sections` sowie `en/index.html` ergänzen.
+- Bei Impressum und Datenschutz ist die deutsche Fassung rechtlich verbindlich; die englische weist darauf hin.
+
 ## Setup & Start
 1. **Repo klonen**: `git clone https://github.com/inasiljalexi/inasilja.me.git`
 2. **Abhängigkeiten**: Keine! Alles vanilla – kein NPM/Yarn nötig.
-3. **Lokal öffnen**: Öffne `index.html` einfach im Browser (kein Server nötig, aber für Fetch empfehle ich ein Tool wie Live Server in VS Code)
+3. **Lokal öffnen**: Wegen `fetch()` einen kleinen Server nutzen, z. B. `python3 -m http.server 8000` im Repo-Ordner, dann http://localhost:8000/ und http://localhost:8000/en/ öffnen (Impressum/Datenschutz lokal mit `.html` am Ende aufrufen)
 4. **Testen**: 
    - Starfield + Glows laden?
    - Sections per Scroll/Dots navigieren?

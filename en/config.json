@@ -1,0 +1,338 @@
+{
+  "title": "☆ Ina Silja ☆ – Your Sparkling Little Star",
+  "meta": {
+    "description": "Ina Silja Bietsch – cross-media designer, gamer, artist, author & model from Cologne, Germany. Discover my sparkling world of digital art, music, gaming, cooking and more!",
+    "keywords": "Ina Silja Bietsch, InaSilja, InaSiljaStella, Cilexiella, cross-media designer Cologne, gamer girl, anime elf, digital art, 3D design, music production, cooking baking, OnlyFans model, social media like X (Twitter), Instagram, TikTok, Snapchat, Telegram",
+    "author": "Ina Silja Bietsch",
+    "robots": "index, follow"
+  },
+  "openGraph": {
+    "title": "☆ Ina Silja ☆ – Your Sparkling Little Star",
+    "description": "Blonde anime angel from Cologne: creative in design, gaming, art and more. Follow me for glitter, magic and exclusive content!",
+    "image": "https://www.inasilja.me/assets/images/og_inasilja.jpg",
+    "url": "https://www.inasilja.me/en/",
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "site": "@Cilexiella",
+    "title": "Ina Silja Bietsch @Cilexiella – Cross-Media Designer & Model",
+    "description": "Discover my enchanted world: design, gaming, art, live updates, cyberspacing and sooo much more from Cologne!",
+    "image": "https://www.inasilja.me/assets/images/og_inasilja.jpg"
+  },
+  "favicon": {
+    "relative": "/assets/images/favicon_inasilja.png",
+    "fallback": "https://www.inasilja.me/assets/images/favicon_inasilja.png",
+    "type": "image/png"
+  },
+  "profileImage": {
+    "relative": "/assets/images/profile_inasilja.webp",
+    "fallback": "https://www.inasilja.me/assets/images/profile_inasilja.webp",
+    "alt": "Ina Silja Bietsch – cross-media designer, gamer, artist and model from Cologne with blonde hair, blue eyes and fair skin"
+  },
+  "name": "☆ 𝓘𝓷𝓪𝓢𝓲𝓵𝓳𝓪 ☆",
+  "nameText": "Ina Silja",
+  "bio": "hey I'm InaSilja, your sparkling little star ツ\nThis is my shimmering website, I'm suuuper happy you're here now. So come on, let's swipe playfully through my world together!",
+  "siteCredit": "© 2026 InaSilja ❦",
+  "font": {
+    "name": "Comic Neue",
+    "family": "Comic Neue",
+    "cssPath": "/css/fonts.css"
+  },
+  "primarySocials": [
+    {
+      "url": "https://onlyfans.com/inasilja",
+      "icon": {
+        "relative": "/assets/icons/onlyfans_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/onlyfans_logo.svg"
+      },
+      "alt": "Ina Silja's OnlyFans – exclusive content for fans with gaming, art and more",
+      "class": "onlyfans-icon primary-socials-icon"
+    },
+    {
+      "url": "https://x.com/Cilexiella",
+      "icon": {
+        "relative": "/assets/icons/x_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/x_logo.svg"
+      },
+      "alt": "X (Twitter) profile of Ina Silja Bietsch @Cilexiella – updates, selfies, videos, cyberspacing",
+      "class": "x-icon primary-socials-icon",
+      "badge": "New"
+    },
+    {
+      "url": "https://www.snapchat.com/@inasiljastella",
+      "icon": {
+        "relative": "/assets/icons/snapchat_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/snapchat_logo.svg"
+      },
+      "alt": "Snapchat profile of Ina Silja Stella – daily stories and sparkling moments",
+      "class": "snapchat-icon primary-socials-icon"
+    },
+    {
+      "url": "https://t.me/inasiljasternchen",
+      "icon": {
+        "relative": "/assets/icons/telegram_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/telegram_logo.svg"
+      },
+      "alt": "Ina Silja's Telegram channel – exclusive updates and creative art",
+      "class": "telegram-icon primary-socials-icon"
+    },
+    {
+      "url": "https://www.whatsapp.com/channel/0029Va8dzce4dTnAUHtals3g",
+      "icon": {
+        "relative": "/assets/icons/whatsapp_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/whatsapp_logo.svg"
+      },
+      "alt": "Ina Silja's WhatsApp channel – direct messages and community updates",
+      "class": "whatsapp-icon primary-socials-icon"
+    }
+  ],
+  "linkButtons": [
+    {
+      "url": "https://onlyfans.com/inasilja",
+      "label": "OnlyFans @inasilja",
+      "icon": {
+        "relative": "/assets/icons/onlyfans_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/onlyfans_logo.svg"
+      },
+      "alt": "Ina Silja's OnlyFans profile – exclusive content and personal insights",
+      "class": "social-icon",
+      "extraClass": "onlyfans"
+    },
+    {
+      "url": "https://www.snapchat.com/@inasiljastella",
+      "label": "Snapchat @inasiljastella",
+      "icon": {
+        "relative": "/assets/icons/snapchat_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/snapchat_logo.svg"
+      },
+      "alt": "Ina Silja Stella on Snapchat – daily snaps and sparkling moments",
+      "class": "social-icon"
+    },
+    {
+      "url": "https://x.com/Cilexiella",
+      "label": "X @Cilexiella",
+      "icon": {
+        "relative": "/assets/icons/x_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/x_logo.svg"
+      },
+      "alt": "X (Twitter) profile of Ina Silja Bietsch @Cilexiella – updates, selfies, videos, cyberspacing",
+      "class": "social-icon",
+      "badge": "New"
+    },
+    {
+      "url": "https://t.me/inasiljasternchen",
+      "label": "Telegram @inasiljasternchen",
+      "icon": {
+        "relative": "/assets/icons/telegram_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/telegram_logo.svg"
+      },
+      "alt": "Ina Silja on Telegram – channel for news and art",
+      "class": "social-icon"
+    },
+    {
+      "url": "https://www.whatsapp.com/channel/0029Va8dzce4dTnAUHtals3g",
+      "label": "WhatsApp Channel @inasilja",
+      "icon": {
+        "relative": "/assets/icons/whatsapp_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/whatsapp_logo.svg"
+      },
+      "alt": "Ina Silja's WhatsApp channel – direct messages and community updates",
+      "class": "social-icon"
+    },
+    {
+      "url": "https://www.youtube.com/@Cilexiella",
+      "label": "YouTube @Cilexiella",
+      "icon": {
+        "relative": "/assets/icons/youtube_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/youtube_logo.svg"
+      },
+      "alt": "Ina Silja Stella's YouTube channel – videos about life, style, design, gaming and music",
+      "class": "social-icon"
+    },
+    {
+      "url": "https://www.tiktok.com/@inasiljastella",
+      "label": "TikTok @inasiljastella",
+      "icon": {
+        "relative": "/assets/icons/tiktok_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/tiktok_logo.svg"
+      },
+      "alt": "Ina Silja Stella on TikTok – short creative videos and trends",
+      "class": "social-icon"
+    },
+    {
+      "url": "https://deviantart.com/inasilja",
+      "label": "DeviantArt @inasilja",
+      "icon": {
+        "relative": "/assets/icons/deviantart_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/deviantart_logo.svg"
+      },
+      "alt": "Ina Silja on DeviantArt – digital art & beautiful photos",
+      "class": "social-icon"
+    },
+    {
+      "url": "https://www.reddit.com/user/inasilja/",
+      "label": "Reddit @inasilja",
+      "icon": {
+        "relative": "/assets/icons/reddit_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/reddit_logo.svg"
+      },
+      "alt": "Ina Silja on Reddit – photos, creative art, updates",
+      "class": "social-icon"
+    },
+    {
+      "url": "https://facebook.com/inasilja",
+      "label": "Facebook @inasilja",
+      "icon": {
+        "relative": "/assets/icons/facebook_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/facebook_logo.svg"
+      },
+      "alt": "Ina Silja on Facebook – creative videos, updates from Ina's life and interactions",
+      "class": "social-icon"
+    },
+    {
+      "url": "https://de.pinterest.com/BunnYcillaXD4q/",
+      "label": "Pinterest @BunnYcillaXD4q",
+      "icon": {
+        "relative": "/assets/icons/pinterest_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/pinterest_logo.svg"
+      },
+      "alt": "Ina Silja on Pinterest – photos, videos, art & interactions",
+      "class": "social-icon"
+    },
+    {
+      "url": "https://www.paypal.com/paypalme/InaSilja",
+      "label": "PayPal Me – Support",
+      "icon": {
+        "relative": "/assets/icons/paypal_logo.svg",
+        "fallback": "https://www.inasilja.me/assets/icons/paypal_logo.svg"
+      },
+      "alt": "Ina Silja's PayPal.Me – support the artist and model from Cologne",
+      "class": "social-icon"
+    }
+  ],
+  "sections": [
+    {
+      "id": "home",
+      "partial": "home.html"
+    },
+    {
+      "id": "me",
+      "partial": "me.html"
+    },
+    {
+      "id": "bio",
+      "partial": "bio.html"
+    },
+    {
+      "id": "steckbrief",
+      "partial": "steckbrief.html"
+    },
+    {
+      "id": "talente",
+      "partial": "talente.html"
+    },
+    {
+      "id": "namen",
+      "partial": "namen.html",
+      "badge": "New"
+    },
+    {
+      "id": "mein-body",
+      "partial": "mein-body.html",
+      "badge": "New"
+    },
+    {
+      "id": "nacktheit-sexualitaet",
+      "partial": "nacktheit-sexualitaet.html",
+      "badge": "New"
+    },
+    {
+      "id": "support",
+      "partial": "support.html"
+    },
+    {
+      "id": "footer",
+      "partial": "footer.html"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ina Silja Bietsch",
+    "alternateName": "InaSilja",
+    "url": "https://www.inasilja.me/en/",
+    "birthDate": "1996-12-10",
+    "birthPlace": {
+      "@type": "Place",
+      "name": "Cologne, Germany"
+    },
+    "nationality": "German",
+    "jobTitle": "Cross-media designer, gamer, artist, author, model",
+    "knowsLanguage": [
+      "German",
+      "English"
+    ],
+    "gender": "Female",
+    "height": {
+      "@type": "QuantitativeValue",
+      "value": "168",
+      "unitCode": "CMT"
+    },
+    "weight": {
+      "@type": "QuantitativeValue",
+      "value": "54",
+      "unitCode": "KGM"
+    },
+    "hairColor": "blonde (level 7–10 with natural highlights, wavy-straight, shoulder-length, Germanic-Saxon)",
+    "eyeColor": "blue with golden sunburst effect (central heterochromia: outer blue-gray like a gentle sky, inner golden/amber rings exploding like a sunburst, greenish or golden-yellow depending on light; blueish green eyes featuring golden sunbursts)",
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "name": "skinTone",
+        "value": "very fair white skin (porcelain-like, Fitzpatrick I-II with pink undertones)"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "bodyType",
+        "value": "slim athletic with long legs (86-88 cm), hourglass shape, anime body"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "bustSize",
+        "value": "natural C-Cup (EU 75C)"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "familyOrigin",
+        "value": "European mix: West Germanic from Cologne and Saxony (mother's side, blond hair), East Prussian with subtle Slavic/Baltic/Finnish influences (paternal grandparents, high cheekbones, slim proportions, Finnish features reflected in second name Silja)"
+      }
+    ],
+    "knowsAbout": [
+      "Digital art",
+      "3D modeling",
+      "Music production",
+      "Gaming",
+      "Cooking and baking",
+      "Handicrafts (crochet, embroidery, origami)",
+      "Writing books",
+      "Modern witchcraft"
+    ],
+    "hasPet": {
+      "@type": "Animal",
+      "name": "Black cat"
+    },
+    "award": "Developer of apps and recipe books (in collaboration with her partner)",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Cologne",
+      "addressCountry": "DE"
+    }
+  },
+  "imageOptimizations": {
+    "cloudinaryBase": "https://res.cloudinary.com/sqbitjkb/image/upload/",
+    "params": "f_auto,q_auto:eco,w_auto,dpr_auto,c_limit",
+    "loading": "lazy",
+    "sizes": "(max-width: 600px) 100vw, 50vw"
+  }
+}

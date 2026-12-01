@@ -1,0 +1,92 @@
+<!-- en/index.html – englische Version (v008) -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titel, description, keywords, og:, twitter: etc. werden zusätzlich dynamisch via JS aus /en/config.json gesetzt.
+         Die statischen Tags hier sind für Link-Vorschauen (WhatsApp, X, Facebook, Telegram …), weil deren Crawler kein JavaScript ausführen.
+         Bei Änderungen bitte config.json und diese Tags gleich halten. -->
+    <title>☆ Ina Silja ☆ – Your Sparkling Little Star</title>
+    <meta name="description" content="Ina Silja Bietsch – cross-media designer, gamer, artist, author &amp; model from Cologne, Germany. Discover my sparkling world of digital art, music, gaming, cooking and more!">
+    <link rel="canonical" href="https://www.inasilja.me/en/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.inasilja.me/en/">
+    <meta property="og:site_name" content="InaSilja">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:title" content="☆ Ina Silja ☆ – Your Sparkling Little Star">
+    <meta property="og:description" content="Blonde anime angel from Cologne: creative in design, gaming, art and more. Follow me for glitter, magic and exclusive content!">
+    <meta property="og:image" content="https://www.inasilja.me/assets/images/og_inasilja.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1200">
+    <meta property="og:image:alt" content="Ina Silja Bietsch – cross-media designer, gamer, artist and model from Cologne with blonde hair, blue eyes and fair skin">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Cilexiella">
+    <meta name="twitter:creator" content="@Cilexiella">
+    <meta name="twitter:title" content="Ina Silja Bietsch @Cilexiella – Cross-Media Designer &amp; Model">
+    <meta name="twitter:description" content="Discover my enchanted world: design, gaming, art, live updates, cyberspacing and sooo much more from Cologne!">
+    <meta name="twitter:image" content="https://www.inasilja.me/assets/images/og_inasilja.jpg">
+    <meta name="twitter:image:alt" content="Ina Silja Bietsch – cross-media designer, gamer, artist and model from Cologne with blonde hair, blue eyes and fair skin">
+
+    <!-- Fallback Favicon – wird dynamisch überschrieben -->
+    <link rel="icon" href="/assets/images/favicon_inasilja.png" type="image/png">
+
+    <!-- Reset -->
+    <link rel="stylesheet" href="/css/reset.css">
+
+    <!-- Fonts zuerst laden -->
+    <link rel="stylesheet" href="/css/fonts.css">
+
+    <!-- Haupt-Styles -->
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <!-- Sprachversionen (v008) -->
+    <link rel="alternate" hreflang="de" href="https://www.inasilja.me/">
+    <link rel="alternate" hreflang="en" href="https://www.inasilja.me/en/">
+    <link rel="alternate" hreflang="x-default" href="https://www.inasilja.me/">
+</head>
+<body tabIndex="0">
+    <!-- Sprachumschalter DE/EN (v008) -->
+    <nav class="lang-switch" aria-label="Choose language"><a href="/" hreflang="de" lang="de" title="Deutsch" data-keep-section>DE</a><span class="lang-star" aria-hidden="true">✦</span><a href="/en/" hreflang="en" lang="en" title="English" data-keep-section class="active" aria-current="page">EN</a></nav>
+    <!-- Starfield Hintergrund -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Sections – Inhalt wird dynamisch via config-loader.js aus partials/ geladen -->
+    <section id="home"></section>
+    <section id="me"></section>
+    <section id="bio"></section>
+    <section id="steckbrief"></section>
+    <section id="talente"></section>
+    <section id="namen"></section>
+    <section id="mein-body"></section>
+    <section id="nacktheit-sexualitaet"></section>
+    <section id="support"></section>
+    <section id="footer"></section>
+
+    <!-- Navigation Dots (active-Klasse wird via scripts.js gesetzt) -->
+    <div class="navigation">
+        <div class="nav-dot" data-section="home"></div>
+        <div class="nav-dot" data-section="me"></div>
+        <div class="nav-dot" data-section="bio"></div>
+        <div class="nav-dot" data-section="steckbrief"></div>
+        <div class="nav-dot" data-section="talente"></div>
+        <div class="nav-dot" data-section="namen"></div>
+        <div class="nav-dot" data-section="mein-body"></div>
+        <div class="nav-dot" data-section="nacktheit-sexualitaet"></div>
+        <div class="nav-dot" data-section="support"></div>
+        <div class="nav-dot" data-section="footer"></div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/js/config-loader.js"></script>
+    <script src="/js/scripts.js"></script>
+</body>
+</html>

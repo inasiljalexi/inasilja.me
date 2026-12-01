@@ -150,4 +150,22 @@ updateActiveDot();
 // Optional: Resize-Handling (falls Sections sich ändern)
 window.addEventListener('resize', updateActiveDot);
 
-console.log('scripts.js geladen: Starfield + Nav-Dots aktiv');
+// ────────────────────────────────────────────────
+// 3. Sprachumschalter DE/EN: aktuellen Abschnitt mitnehmen (v008)
+//    z. B. auf „Meine Talente“ → EN landet direkt bei „My Talents“
+// ────────────────────────────────────────────────
+document.querySelectorAll('.lang-switch a[data-keep-section]').forEach(link => {
+    link.addEventListener('click', () => {
+        // Abschnitt, der gerade die Bildschirmmitte füllt
+        const mid = window.innerHeight / 2;
+        const current = [...document.querySelectorAll('section[id]')].find(sec => {
+            const r = sec.getBoundingClientRect();
+            return r.top <= mid && r.bottom > mid;
+        });
+        const id = current && current.id;
+        const base = link.getAttribute('href').split('#')[0];
+        link.setAttribute('href', id && id !== 'home' ? `${base}#${id}` : base);
+    });
+});
+
+console.log('scripts.js geladen: Starfield + Nav-Dots + Sprachumschalter aktiv');

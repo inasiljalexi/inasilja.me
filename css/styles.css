@@ -739,3 +739,82 @@ img[data-optimized="false"] {
 html.no-math-script .name-fancy {
     font-family: var(--main-font), 'Noto Sans Math Subset', sans-serif;
 }
+
+/* ────────────────────────────────────────────────
+   Sprachumschalter DE ✦ EN (v008) – kleine Glitzer-Pille oben rechts
+   ──────────────────────────────────────────────── */
+.lang-switch {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    right: max(14px, env(safe-area-inset-right));
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, #000 45%, transparent);
+    border: 1px solid color-mix(in srgb, var(--secondary-color) 55%, transparent);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--secondary-color) 45%, transparent),
+                inset 0 0 10px color-mix(in srgb, var(--primary-color) 25%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    font-family: var(--main-font), 'Comic Neue', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+.lang-switch a {
+    display: inline-block;
+    min-width: 2.1em;
+    padding: 6px 8px;
+    border-radius: 999px;
+    text-align: center;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    color: var(--quaternary-color);
+    text-shadow: 0 0 6px var(--secondary-color);
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lang-switch a:hover,
+.lang-switch a:focus-visible {
+    color: #fff;
+    transform: scale(1.08);
+    outline: none;
+    box-shadow: 0 0 10px var(--secondary-color);
+}
+
+.lang-switch a.active {
+    color: #fff;
+    background: var(--primary-color);
+    text-shadow: 0 0 6px #fff;
+    box-shadow: 0 0 14px var(--primary-color);
+    pointer-events: none;
+}
+
+.lang-switch .lang-star {
+    color: var(--highlight-color);
+    text-shadow: 0 0 8px var(--highlight-color);
+    font-size: 0.75em;
+    padding: 0 1px;
+    animation: langStarTwinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes langStarTwinkle {
+    0%, 100% { opacity: 0.55; transform: scale(0.9); }
+    50%      { opacity: 1;    transform: scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lang-switch .lang-star { animation: none; }
+}
+
+/* Hinweis auf englischen Rechtsseiten: deutsche Fassung ist verbindlich */
+.legal-translation-note {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    text-align: center;
+    font-style: italic;
+}

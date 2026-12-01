@@ -1,13 +1,31 @@
 // js/config-loader.js
 // Lädt config.json und baut die Seite dynamisch auf
 
+// Sprache der Seite: <html lang="en"> → englische Version unter /en/, sonst Deutsch an der Wurzel (v008)
+const SITE_LANG = (document.documentElement.lang || 'de').toLowerCase().startsWith('en') ? 'en' : 'de';
+const LANG_BASE = SITE_LANG === 'en' ? '/en' : '';
+const UI_TEXT = {
+    de: {
+        legal: '<a href="/impressum">§ Impressum</a> • <a href="/datenschutz">Datenschutz</a>',
+        noLinks: 'Keine Links gefunden...',
+        loadError: 'Inhalt konnte nicht geladen werden 😔',
+        fatal: '<h1>Ups... etwas ist schiefgelaufen 🌟</h1><p>Die Seite lädt gerade nicht richtig. Versuch es später nochmal oder schau direkt auf meinen Socials vorbei!</p>'
+    },
+    en: {
+        legal: '<a href="/en/imprint">§ Imprint</a> • <a href="/en/privacy">Privacy</a>',
+        noLinks: 'No links found...',
+        loadError: 'Couldn\'t load this part 😔',
+        fatal: '<h1>Oops... something went wrong 🌟</h1><p>The page isn\'t loading properly right now. Try again later or come say hi on my socials!</p>'
+    }
+}[SITE_LANG];
+
 document.addEventListener('DOMContentLoaded', async () => {
     try {
         // ────────────────────────────────────────────────
         // 1. Config laden – zuerst relativ versuchen, dann Fallback
         // ────────────────────────────────────────────────
         let config;
-        const response = await fetch('/config.json');
+        const response = await fetch(`${LANG_BASE}/config.json`);
         if (!response.ok) throw new Error('Relative config.json nicht gefunden');
         config = await response.json();
 
@@ -119,7 +137,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Rechtliche Links auf der Startseite (Impressum & Datenschutz)
             homeHTML += `
                 <p class="legal-links" style="position: relative; z-index: 10;">
-                    <a href="/impressum">§ Impressum</a> • <a href="/datenschutz">Datenschutz</a>
+                    ${UI_TEXT.legal}
                 </p>
             `;
 
@@ -158,7 +176,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const sectionEl = document.getElementById(sec.id);
                 if (sectionEl && sec.partial) {
                     try {
-                        const response = await fetch(`/partials/${sec.partial}`);
+                        const response = await fetch(`${LANG_BASE}/partials/${sec.partial}`);
                         if (!response.ok) throw new Error(`Partial ${sec.partial} nicht gefunden`);
                         const html = await response.text();
 
@@ -176,7 +194,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         }
                     } catch (err) {
                         console.error(`Fehler beim Laden von ${sec.partial}:`, err);
-                        sectionEl.innerHTML = '<p style="color: #ff3366;">Inhalt konnte nicht geladen werden 😔</p>';
+                        sectionEl.innerHTML = `<p style="color: #ff3366;">${UI_TEXT.loadError}</p>`;
                     }
                 }
             }
@@ -202,7 +220,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 linksContainer.innerHTML = linksHTML;
                 console.log('✅ Social Links im Footer geladen');
             } else if (linksContainer) {
-                linksContainer.innerHTML = '<p style="opacity: 0.6; font-style: italic;">Keine Links gefunden...</p>';
+                linksContainer.innerHTML = `<p style="opacity: 0.6; font-style: italic;">${UI_TEXT.noLinks}</p>`;
             }
         }
 
@@ -239,6 +257,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Extra Sicherheit für den Footer (falls Partial noch lädt)
         setTimeout(injectSocialLinks, 500);
 
+        // Sprachwechsel mit #abschnitt (z. B. /en/#talente): erst jetzt hinscrollen, weil die Sections vorher leer sind
+        if (location.hash.length > 1) {
+            const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (target) {
+                requestAnimationFrame(() => target.scrollIntoView());
+                setTimeout(() => target.scrollIntoView(), 700); // nachjustieren, falls Bilder das Layout verschoben haben
+            }
+        }
+
         console.log('Seite dynamisch aufgebaut ✓');
 
     } catch (error) {
@@ -246,7 +273,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Optional: Fallback-Nachricht auf Home anzeigen
         const home = document.getElementById('home');
         if (home) {
-            home.innerHTML = '<h1>Ups... etwas ist schiefgelaufen 🌟</h1><p>Die Seite lädt gerade nicht richtig. Versuch es später nochmal oder schau direkt auf meinen Socials vorbei!</p>';
+            home.innerHTML = UI_TEXT.fatal;
         }
     }
 });

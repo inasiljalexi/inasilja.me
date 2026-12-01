@@ -18,6 +18,7 @@
     <meta property="og:url" content="https://www.inasilja.me">
     <meta property="og:site_name" content="InaSilja">
     <meta property="og:locale" content="de_DE">
+    <meta property="og:locale:alternate" content="en_US">
     <meta property="og:title" content="☆ Ina Silja ☆ – Dein funkelndes Sternchen">
     <meta property="og:description" content="Blondes Anime-Engelchen aus Köln: Kreativ in Design, Gaming, Kunst und mehr. Folge mir für Glitzer, Magie und exklusiven Content!">
     <meta property="og:image" content="https://www.inasilja.me/assets/images/og_inasilja.jpg">
@@ -46,8 +47,15 @@
 
     <!-- Haupt-Styles -->
     <link rel="stylesheet" href="/css/styles.css">
+
+    <!-- Sprachversionen (v008) -->
+    <link rel="alternate" hreflang="de" href="https://www.inasilja.me/">
+    <link rel="alternate" hreflang="en" href="https://www.inasilja.me/en/">
+    <link rel="alternate" hreflang="x-default" href="https://www.inasilja.me/">
 </head>
 <body tabIndex="0">
+    <!-- Sprachumschalter DE/EN (v008) -->
+    <nav class="lang-switch" aria-label="Sprache wählen"><a href="/" hreflang="de" lang="de" title="Deutsch" data-keep-section class="active" aria-current="page">DE</a><span class="lang-star" aria-hidden="true">✦</span><a href="/en/" hreflang="en" lang="en" title="English" data-keep-section>EN</a></nav>
     <!-- Starfield Hintergrund -->
     <canvas id="starfield"></canvas>
 

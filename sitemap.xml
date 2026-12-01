@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.inasilja.me/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.inasilja.me/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.inasilja.me/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.inasilja.me/"/>
+  </url>
+  <url>
+    <loc>https://www.inasilja.me/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.inasilja.me/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.inasilja.me/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.inasilja.me/"/>
+  </url>
+  <url>
+    <loc>https://www.inasilja.me/impressum</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.inasilja.me/impressum"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.inasilja.me/en/imprint"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.inasilja.me/impressum"/>
+  </url>
+  <url>
+    <loc>https://www.inasilja.me/en/imprint</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.inasilja.me/impressum"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.inasilja.me/en/imprint"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.inasilja.me/impressum"/>
+  </url>
+  <url>
+    <loc>https://www.inasilja.me/datenschutz</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.inasilja.me/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.inasilja.me/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.inasilja.me/datenschutz"/>
+  </url>
+  <url>
+    <loc>https://www.inasilja.me/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.inasilja.me/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.inasilja.me/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.inasilja.me/datenschutz"/>
+  </url>
+</urlset>
