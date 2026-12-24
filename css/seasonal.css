@@ -248,3 +248,464 @@ html[data-season="newyear"] .seasonal-badge {
   background: color-mix(in srgb, #000 38%, transparent);
   border-color: rgba(255, 222, 170, .7);
 }
+
+/* ══ Runde 4 (v2): 5 lebendige automatische Event-Designs ════════════════════ */
+
+/* 1) Eisiger Winter (3.–31. Januar) – strahlendes Disney-Elsa Eisblau & Cyan */
+html[data-season="winter"] #starfield {
+  background:
+    radial-gradient(120% 50% at 50% -8%, rgba(180, 252, 255, .52) 0%, rgba(110, 235, 255, .24) 44%, rgba(110, 235, 255, 0) 76%),
+    radial-gradient(85% 48% at 10% 34%, rgba(128, 240, 255, .36) 0%, rgba(128, 240, 255, 0) 68%),
+    radial-gradient(85% 48% at 92% 76%, rgba(160, 248, 255, .34) 0%, rgba(160, 248, 255, 0) 70%),
+    linear-gradient(180deg, #0b3f75 0%, #1278c0 30%, #24b6e8 58%, #188fd0 82%, #0d4e85 100%);
+  background-size: auto;
+  animation: none;
+}
+html[data-season="winter"] .seasonal-glow {
+  background:
+    radial-gradient(120% 44% at 50% -6%, rgba(220, 255, 255, .34) 0%, rgba(140, 240, 255, .12) 48%, rgba(140, 240, 255, 0) 74%),
+    radial-gradient(70% 38% at 0% 100%, rgba(128, 242, 255, .26) 0%, rgba(128, 242, 255, 0) 70%),
+    radial-gradient(70% 38% at 100% 100%, rgba(204, 255, 255, .28) 0%, rgba(204, 255, 255, 0) 70%);
+}
+html[data-season="winter"] #home,
+html[data-season="winter"] .footer-links {
+  text-shadow: 0 1px 10px rgba(5, 36, 74, .65), 0 0 18px rgba(8, 52, 98, .35);
+}
+html[data-season="winter"] .seasonal-ring-glow {
+  inset: -20px;
+  background: radial-gradient(circle, rgba(204, 255, 255, 0) 58%, rgba(215, 255, 255, .75) 64%, rgba(110, 238, 255, .42) 71%, rgba(255, 255, 255, 0) 85%);
+}
+html[data-season="winter"] .seasonal-ring::before {
+  inset: -6px;
+  border-width: 1.5px;
+  opacity: .85;
+  border-color: rgba(225, 255, 255, .95);
+  box-shadow: 0 0 12px rgba(204, 255, 255, 1), 0 0 28px rgba(80, 230, 255, .8), 0 0 44px rgba(204, 255, 255, .35);
+}
+html[data-season="winter"] .seasonal-badge {
+  background: color-mix(in srgb, #072c52 50%, transparent);
+  border-color: rgba(210, 255, 255, .82);
+  box-shadow: 0 0 16px rgba(130, 242, 255, .58), inset 0 0 10px rgba(204, 255, 255, .26);
+  text-shadow: 0 0 8px rgba(204, 255, 255, .95);
+}
+html[data-season="winter"] .seasonal-badge-icon {
+  color: #ccffff;
+  filter: drop-shadow(0 0 6px rgba(160, 248, 255, 1));
+}
+
+/* 2) Valentinstag (7.–15. Februar) – leuchtendes Vibrant-Pink & romantischer Kitsch */
+html[data-season="valentine"] #starfield {
+  background:
+    radial-gradient(120% 50% at 50% -6%, rgba(255, 205, 240, .44) 0%, rgba(255, 95, 190, .20) 46%, rgba(255, 95, 190, 0) 76%),
+    radial-gradient(85% 48% at 90% 34%, rgba(255, 175, 232, .34) 0%, rgba(255, 175, 232, 0) 68%),
+    radial-gradient(90% 50% at 14% 90%, rgba(255, 61, 165, .38) 0%, rgba(255, 61, 165, 0) 72%),
+    linear-gradient(180deg, #980f54 0%, #d41c76 32%, #f53da0 62%, #d81e7c 85%, #8f0e4f 100%);
+  background-size: auto;
+  animation: none;
+}
+html[data-season="valentine"] .seasonal-glow {
+  background:
+    radial-gradient(115% 44% at 50% -6%, rgba(255, 215, 242, .32) 0%, rgba(255, 140, 212, .10) 48%, rgba(255, 140, 212, 0) 74%),
+    radial-gradient(65% 36% at 10% 100%, rgba(255, 130, 205, .24) 0%, rgba(255, 130, 205, 0) 70%),
+    radial-gradient(65% 36% at 90% 100%, rgba(255, 224, 195, .20) 0%, rgba(255, 224, 195, 0) 70%);
+}
+html[data-season="valentine"] #home,
+html[data-season="valentine"] .footer-links {
+  text-shadow: 0 1px 10px rgba(96, 6, 52, .62), 0 0 18px rgba(120, 8, 66, .35);
+}
+html[data-season="valentine"] .seasonal-ring-glow {
+  inset: -20px;
+  background: radial-gradient(circle, rgba(255, 205, 238, 0) 58%, rgba(255, 190, 230, .72) 64%, rgba(255, 220, 200, .38) 71%, rgba(255, 255, 255, 0) 85%);
+}
+html[data-season="valentine"] .seasonal-ring::before {
+  inset: -6px;
+  border-width: 1.5px;
+  opacity: .85;
+  border-color: rgba(255, 220, 244, .95);
+  box-shadow: 0 0 12px rgba(255, 170, 225, 1), 0 0 26px rgba(255, 65, 175, .75), 0 0 42px rgba(255, 215, 235, .32);
+}
+html[data-season="valentine"] .seasonal-badge {
+  background: color-mix(in srgb, #6e083b 52%, transparent);
+  border-color: rgba(255, 212, 240, .82);
+  box-shadow: 0 0 16px rgba(255, 145, 215, .56), inset 0 0 10px rgba(255, 220, 242, .26);
+  text-shadow: 0 0 8px rgba(255, 210, 238, .95);
+}
+html[data-season="valentine"] .seasonal-badge-icon {
+  color: #ffd0ee;
+  filter: drop-shadow(0 0 6px rgba(255, 130, 210, 1));
+}
+
+/* 3) Ostern / Frühling (bewegliches Osterfenster) – Grasgrün, sonniges Gelb, Leben & Love */
+html[data-season="easter"] #starfield {
+  background:
+    radial-gradient(115% 46% at 50% -6%, rgba(255, 244, 120, .75) 0%, rgba(255, 226, 70, .40) 44%, rgba(255, 226, 70, 0) 76%),
+    radial-gradient(85% 44% at 88% 28%, rgba(255, 150, 215, .36) 0%, rgba(255, 150, 215, 0) 68%),
+    radial-gradient(95% 48% at 15% 88%, rgba(140, 245, 90, .50) 0%, rgba(140, 245, 90, 0) 72%),
+    linear-gradient(180deg, #1f9bf2 0%, #5cc8d8 30%, #6ee85e 56%, #4fe05a 80%, #3CD668 100%);
+  background-size: auto;
+  animation: none;
+}
+html[data-season="easter"] .seasonal-glow {
+  background:
+    radial-gradient(95% 38% at 22% -4%, rgba(255, 244, 130, .55) 0%, rgba(255, 232, 100, .20) 48%, rgba(255, 232, 100, 0) 74%),
+    radial-gradient(70% 35% at 92% 45%, rgba(255, 195, 232, .22) 0%, rgba(255, 195, 232, 0) 70%),
+    radial-gradient(100% 32% at 50% 102%, rgba(120, 240, 80, .28) 0%, rgba(120, 240, 80, 0) 75%);
+}
+html[data-season="easter"] #home,
+html[data-season="easter"] .footer-links {
+  text-shadow: 0 1px 2px rgba(6, 60, 26, .70), 0 2px 8px rgba(8, 70, 30, .62), 0 0 18px rgba(10, 80, 34, .40);
+}
+html[data-season="easter"] .social-links a {
+  filter: drop-shadow(0 2px 6px rgba(10, 54, 28, .45));
+}
+/* Profilbild-Eigenleuchten (pink/cyan glowPulse) für Ostern auf Pastellgelb → Frühlingsgrün umstellen */
+html[data-season="easter"] #home img.profile-img {
+  animation-name: seasonalEasterProfileGlow;
+  box-shadow: 0 0 14px rgba(255, 246, 170, .95), 0 0 30px rgba(170, 245, 105, .75);
+}
+@keyframes seasonalEasterProfileGlow {
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 250, 200, .95), 0 0 26px rgba(255, 238, 120, .80); }
+  50%      { box-shadow: 0 0 18px rgba(255, 252, 215, 1), 0 0 44px rgba(140, 240, 95, .85); }
+}
+html[data-season="easter"] .seasonal-ring-glow {
+  inset: -20px;
+  background: radial-gradient(circle, rgba(255, 248, 170, 0) 58%, rgba(255, 244, 140, .80) 64%, rgba(150, 245, 110, .50) 72%, rgba(255, 255, 255, 0) 85%);
+}
+html[data-season="easter"] .seasonal-ring::before {
+  inset: -6px;
+  border-width: 1.5px;
+  opacity: .88;
+  border-color: rgba(255, 246, 160, .98);
+  box-shadow: 0 0 12px rgba(255, 238, 110, .98), 0 0 26px rgba(170, 250, 110, .75), 0 0 40px rgba(120, 240, 100, .40);
+}
+html[data-season="easter"] .seasonal-badge {
+  background: color-mix(in srgb, #145e36 56%, transparent);
+  border-color: rgba(255, 238, 150, .85);
+  box-shadow: 0 0 15px rgba(255, 224, 115, .52), inset 0 0 10px rgba(255, 215, 240, .24);
+  text-shadow: 0 1px 6px rgba(10, 48, 25, .75);
+}
+html[data-season="easter"] .seasonal-badge-icon {
+  color: #fff0a8;
+  filter: drop-shadow(0 0 5px rgba(255, 222, 110, .95));
+}
+
+/* Oster-Wiesen-Szene unten: Osterhäschen, bunte Ostereier & Frühlingsblumen */
+.seasonal-easter-scene {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 156px;
+  pointer-events: none;
+  z-index: -1;
+}
+@media (min-width: 600px) {
+  .seasonal-easter-scene { height: 176px; }
+}
+.seasonal-easter-scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 -2px 8px rgba(20, 110, 40, .22));
+}
+
+/* 4) Inas Geburtstag (10. Dezember – Vorrang vor Weihnachten!) – Girly Pink, Pastell & Party-Glow */
+html[data-season="birthday"] #starfield {
+  background:
+    radial-gradient(120% 50% at 50% -6%, rgba(255, 236, 165, .48) 0%, rgba(255, 130, 220, .24) 46%, rgba(255, 130, 220, 0) 76%),
+    radial-gradient(85% 48% at 92% 46%, rgba(208, 120, 255, .34) 0%, rgba(208, 120, 255, 0) 68%),
+    radial-gradient(85% 48% at 8% 82%, rgba(120, 235, 255, .28) 0%, rgba(120, 235, 255, 0) 68%),
+    linear-gradient(180deg, #b81a7a 0%, #ea3ea3 30%, #ff6fd0 56%, #c658e8 82%, #8e249c 100%);
+  background-size: auto;
+  animation: none;
+}
+html[data-season="birthday"] .seasonal-glow {
+  background:
+    radial-gradient(115% 44% at 50% -6%, rgba(255, 238, 175, .34) 0%, rgba(255, 185, 235, .14) 48%, rgba(255, 185, 235, 0) 74%),
+    radial-gradient(65% 36% at 10% 100%, rgba(255, 215, 150, .24) 0%, rgba(255, 215, 150, 0) 70%),
+    radial-gradient(65% 36% at 90% 100%, rgba(255, 140, 225, .26) 0%, rgba(255, 140, 225, 0) 70%);
+}
+html[data-season="birthday"] #home,
+html[data-season="birthday"] .footer-links {
+  text-shadow: 0 1px 10px rgba(95, 12, 68, .62), 0 0 18px rgba(118, 18, 86, .34);
+}
+html[data-season="birthday"] .seasonal-lights { opacity: .96; }
+/* Geburtstag: Profilbild-Eigenleuchten kräftiger in Hot-Pink / Champagner-Gold */
+html[data-season="birthday"] #home img.profile-img {
+  animation-name: seasonalBirthdayProfileGlow;
+}
+@keyframes seasonalBirthdayProfileGlow {
+  0%, 100% { box-shadow: 0 0 14px rgba(255, 236, 170, 1), 0 0 30px rgba(255, 40, 175, .95); }
+  50%      { box-shadow: 0 0 20px rgba(255, 244, 200, 1), 0 0 52px rgba(255, 60, 190, 1), 0 0 70px rgba(190, 110, 255, .6); }
+}
+html[data-season="birthday"] .seasonal-ring-glow {
+  inset: -22px;
+  background: radial-gradient(circle, rgba(255, 226, 140, 0) 57%, rgba(255, 220, 120, .92) 62%, rgba(255, 70, 190, .78) 69%, rgba(190, 110, 255, .50) 76%, rgba(255, 255, 255, 0) 88%);
+}
+html[data-season="birthday"] .seasonal-ring::before {
+  inset: -6px;
+  border-width: 1.5px;
+  opacity: .88;
+  border-width: 2px;
+  opacity: 1;
+  border-color: rgba(255, 232, 150, 1);
+  box-shadow: 0 0 10px rgba(255, 226, 130, 1), 0 0 24px rgba(255, 45, 180, .95), 0 0 42px rgba(185, 95, 255, .75), 0 0 60px rgba(255, 205, 120, .45), inset 0 0 10px rgba(255, 120, 215, .7);
+}
+html[data-season="birthday"] .seasonal-badge {
+  background: color-mix(in srgb, #6a0f52 54%, transparent);
+  border-color: rgba(255, 232, 168, .86);
+  box-shadow: 0 0 16px rgba(255, 212, 138, .58), inset 0 0 10px rgba(255, 185, 235, .28);
+  text-shadow: 0 1px 6px rgba(82, 10, 62, .75);
+}
+html[data-season="birthday"] .seasonal-badge-icon {
+  color: #ffe8a3;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 125, 1));
+}
+
+/* 5) Halloween (24.–31. Oktober) – Neon-Grün, Lila & Kürbis-Orange + Vollmond, Geister & Kürbisse */
+html[data-season="halloween"] #starfield {
+  background:
+    radial-gradient(95% 46% at 86% 14%, rgba(255, 230, 175, .22) 0%, rgba(160, 80, 255, .14) 44%, rgba(160, 80, 255, 0) 72%),
+    radial-gradient(85% 44% at 10% 42%, rgba(57, 255, 20, .18) 0%, rgba(57, 255, 20, 0) 64%),
+    radial-gradient(90% 46% at 90% 82%, rgba(255, 115, 0, .26) 0%, rgba(255, 115, 0, 0) 68%),
+    radial-gradient(85% 42% at 18% 96%, rgba(145, 35, 240, .36) 0%, rgba(145, 35, 240, 0) 72%),
+    linear-gradient(180deg, #090416 0%, #1c0838 34%, #310d57 64%, #220b3a 86%, #11061e 100%);
+  background-size: auto;
+  animation: none;
+}
+html[data-season="halloween"] .seasonal-glow {
+  background:
+    radial-gradient(75% 36% at 8% 36%, rgba(65, 255, 40, .14) 0%, rgba(65, 255, 40, 0) 68%),
+    radial-gradient(75% 36% at 92% 94%, rgba(255, 128, 15, .22) 0%, rgba(255, 128, 15, 0) 68%),
+    radial-gradient(70% 34% at 12% 96%, rgba(60, 255, 45, .16) 0%, rgba(60, 255, 45, 0) 68%);
+}
+html[data-season="halloween"] .seasonal-ring-glow {
+  inset: -20px;
+  background: radial-gradient(circle, rgba(190, 120, 255, 0) 58%, rgba(175, 95, 255, .52) 64%, rgba(75, 255, 55, .22) 71%, rgba(255, 130, 20, .16) 77%, rgba(255, 255, 255, 0) 85%);
+}
+html[data-season="halloween"] .seasonal-ring::before {
+  inset: -6px;
+  border-width: 1.5px;
+  opacity: .84;
+  border-color: rgba(215, 175, 255, .9);
+  box-shadow: 0 0 12px rgba(175, 85, 255, .9), 0 0 26px rgba(70, 255, 45, .42), 0 0 40px rgba(255, 125, 15, .32);
+}
+html[data-season="halloween"] .seasonal-badge {
+  background: color-mix(in srgb, #140526 58%, transparent);
+  border-color: rgba(255, 155, 65, .76);
+  box-shadow: 0 0 15px rgba(170, 75, 255, .52), 0 0 8px rgba(65, 255, 45, .28), inset 0 0 10px rgba(255, 140, 40, .2);
+  text-shadow: 0 0 6px rgba(255, 190, 120, .9);
+}
+html[data-season="halloween"] .seasonal-badge-icon {
+  color: #ffab40;
+  filter: drop-shadow(0 0 6px rgba(255, 140, 20, .95));
+}
+
+/* Halloween Vollmond im oberen Eck */
+.seasonal-moon {
+  position: fixed;
+  top: max(56px, calc(env(safe-area-inset-top) + 48px));
+  right: max(12px, env(safe-area-inset-right));
+  width: 68px;
+  height: 68px;
+  pointer-events: none;
+  z-index: -1;
+  animation: seasonalMoonGlow 5.5s ease-in-out infinite;
+}
+@media (min-width: 600px) {
+  .seasonal-moon { top: 68px; right: 44px; width: 88px; height: 88px; }
+}
+.seasonal-moon svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes seasonalMoonGlow {
+  0%, 100% { opacity: .88; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.03); }
+}
+
+/* Halloween leuchtende Kürbisse in den unteren Ecken */
+.seasonal-pumpkins {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 118px;
+  pointer-events: none;
+  z-index: -1;
+}
+.seasonal-pumpkins svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.seasonal-pumpkins .pk-glow {
+  animation: seasonalPumpkinPulse 3.4s ease-in-out infinite;
+}
+@keyframes seasonalPumpkinPulse {
+  0%, 100% { opacity: .82; }
+  50%      { opacity: 1; }
+}
+
+/* Zusätzliche Glint-Farben für die saisonalen Profilbild-Ringe */
+.rg-cyan   svg { fill: #ccffff; filter: drop-shadow(0 0 5px #80f0ff) drop-shadow(0 0 11px rgba(100, 235, 255, .95)); }
+.rg-rose   svg { fill: #ffd0ee; filter: drop-shadow(0 0 5px #ff70c8) drop-shadow(0 0 11px rgba(255, 85, 190, .95)); }
+.rg-mint   svg { fill: #d8fff0; filter: drop-shadow(0 0 5px #78ffbe) drop-shadow(0 0 10px rgba(100, 250, 180, .85)); }
+.rg-violet svg { fill: #e6c8ff; filter: drop-shadow(0 0 5px #b666ff) drop-shadow(0 0 11px rgba(175, 95, 255, .9)); }
+.rg-neon   svg { fill: #b8ff9e; filter: drop-shadow(0 0 5px #39ff14) drop-shadow(0 0 11px rgba(57, 255, 20, .9)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-moon,
+  .seasonal-pumpkins .pk-glow { animation: none; }
+}
+
+/* Halloween Neon-Vergleichsvariante (nur ?neon=1) – Halloween v3 bleibt Standard */
+html[data-halloween-neon="1"][data-season="halloween"] .seasonal-ring-glow {
+  background: radial-gradient(circle, rgba(190, 120, 255, 0) 58%, rgba(175, 95, 255, .52) 64%, rgba(57, 255, 20, .40) 71%, rgba(255, 130, 20, .16) 78%, rgba(255, 255, 255, 0) 86%);
+}
+html[data-halloween-neon="1"][data-season="halloween"] .seasonal-ring::before {
+  box-shadow: 0 0 12px rgba(175, 85, 255, .9), 0 0 24px rgba(57, 255, 20, .70), 0 0 40px rgba(255, 125, 15, .30);
+}
+html[data-halloween-neon="1"][data-season="halloween"] .seasonal-badge {
+  border-color: rgba(110, 255, 80, .72);
+  box-shadow: 0 0 15px rgba(170, 75, 255, .52), 0 0 10px rgba(57, 255, 20, .60), inset 0 0 10px rgba(76, 255, 76, .22);
+}
+
+/* Runde 4: event-eigene Profilbild-Rahmen – generischer konzentrischer Leuchtring entfernt */
+html[data-season="winter"] .seasonal-ring-glow,
+html[data-season="valentine"] .seasonal-ring-glow,
+html[data-season="easter"] .seasonal-ring-glow,
+html[data-season="birthday"] .seasonal-ring-glow,
+html[data-halloween-neon="1"][data-season="halloween"] .seasonal-ring-glow,
+html[data-season="winter"] .seasonal-ring::before,
+html[data-season="valentine"] .seasonal-ring::before,
+html[data-season="easter"] .seasonal-ring::before,
+html[data-season="birthday"] .seasonal-ring::before,
+html[data-halloween-neon="1"][data-season="halloween"] .seasonal-ring::before { display: none; }
+
+.seasonal-adecor { filter: none; }
+.seasonal-adecor-easter { filter: drop-shadow(0 0 5px rgba(255, 226, 90, .8)) drop-shadow(0 0 12px rgba(255, 214, 60, .45)); }
+.seasonal-adecor-winter { filter: drop-shadow(0 0 4px rgba(150, 240, 255, .9)) drop-shadow(0 0 9px rgba(120, 225, 255, .55)); }
+.seasonal-adecor-valentine { filter: drop-shadow(0 0 4px rgba(255, 110, 200, .9)) drop-shadow(0 0 9px rgba(255, 80, 180, .5)); }
+.seasonal-adecor-birthday { filter: drop-shadow(0 0 5px rgba(255, 80, 190, .95)) drop-shadow(0 0 12px rgba(255, 200, 110, .6)); }
+.seasonal-adecor-halloween { filter: drop-shadow(0 0 5px rgba(57, 255, 20, .55)) drop-shadow(0 0 8px rgba(170, 100, 255, .6)); }
+
+/* Profilbild-Eigenleuchten (pink/cyan) passend je Event entschlacken */
+html[data-season="winter"] #home img.profile-img { animation: none; box-shadow: 0 0 10px rgba(225, 252, 255, .9), 0 0 22px rgba(120, 230, 255, .55); }
+html[data-season="valentine"] #home img.profile-img { animation: none; box-shadow: 0 0 10px rgba(255, 225, 242, .9), 0 0 22px rgba(255, 90, 185, .6); }
+html[data-season="easter"] #home img.profile-img { animation: none; box-shadow: 0 0 8px rgba(255, 252, 220, .85), 0 0 18px rgba(170, 245, 110, .45); }
+html[data-season="birthday"] #home img.profile-img { animation-name: seasonalBirthdayProfileGlow; }
+html[data-halloween-neon="1"][data-season="halloween"] #home img.profile-img { animation: none; box-shadow: 0 0 10px rgba(235, 220, 255, .85), 0 0 22px rgba(80, 255, 50, .45); }
+
+/* Halloween v5: generischer Leuchtring entfernt, eigener Mondlicht-Rahmen (Neon-Vergleich bleibt separat) */
+html[data-season="halloween"]:not([data-halloween-neon="1"]) .seasonal-ring-glow,
+html[data-season="halloween"]:not([data-halloween-neon="1"]) .seasonal-ring::before { display: none; }
+html[data-season="halloween"]:not([data-halloween-neon="1"]) .seasonal-adecor-halloween { filter: drop-shadow(0 0 4px rgba(200, 160, 255, .75)) drop-shadow(0 0 9px rgba(255, 222, 170, .35)); }
+html[data-season="halloween"]:not([data-halloween-neon="1"]) #home img.profile-img { animation: none; box-shadow: 0 0 8px rgba(255, 240, 214, .8), 0 0 18px rgba(186, 130, 255, .5); }
+
+/* Winter v6: Aurora-Borealis-Profilring – sanfter Wechsel Grün → Eis-Cyan → Violett (Zyklus 5,4 s) */
+.seasonal-aurora { transform-box: view-box; transform-origin: 150px 150px; }
+.seasonal-aurora-green  { animation: seasonalAuroraGreen 5.4s ease-in-out infinite; }
+.seasonal-aurora-cyan   { animation: seasonalAuroraCyan 5.4s ease-in-out infinite; }
+.seasonal-aurora-violet { animation: seasonalAuroraViolet 5.4s ease-in-out infinite; }
+@keyframes seasonalAuroraGreen  { 0%, 100% { opacity: 1; transform: scale(1); } 33% { opacity: .12; transform: scale(1.03); } 66% { opacity: .18; transform: scale(.99); } }
+@keyframes seasonalAuroraCyan   { 0%, 100% { opacity: .15; } 33% { opacity: 1; } 66% { opacity: .15; } }
+@keyframes seasonalAuroraViolet { 0%, 100% { opacity: .18; transform: scale(1); } 33% { opacity: .14; transform: scale(.99); } 66% { opacity: 1; transform: scale(1.03); } }
+.seasonal-aurora-veil { transform-box: view-box; transform-origin: 150px 150px; }
+.seasonal-aurora-veil-a { animation: seasonalAuroraSpin 16s linear infinite, seasonalAuroraVeilA 5.4s ease-in-out infinite; }
+.seasonal-aurora-veil-b { animation: seasonalAuroraSpinRev 21s linear infinite, seasonalAuroraVeilB 5.4s ease-in-out infinite; }
+@keyframes seasonalAuroraSpin { to { transform: rotate(360deg); } }
+@keyframes seasonalAuroraSpinRev { to { transform: rotate(-360deg); } }
+@keyframes seasonalAuroraVeilA { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes seasonalAuroraVeilB { 0%, 100% { opacity: .3; } 66% { opacity: 1; } }
+html[data-season="winter"] #home img.profile-img { animation: seasonalWinterAuroraEdge 5.4s ease-in-out infinite; }
+@keyframes seasonalWinterAuroraEdge {
+  0%, 100% { box-shadow: 0 0 10px rgba(225, 252, 255, .9), 0 0 22px rgba(56, 245, 168, .75), 0 0 38px rgba(46, 232, 158, .40); }
+  33%      { box-shadow: 0 0 10px rgba(225, 252, 255, .9), 0 0 22px rgba(76, 240, 255, .80), 0 0 38px rgba(76, 240, 255, .40); }
+  66%      { box-shadow: 0 0 10px rgba(240, 230, 255, .9), 0 0 22px rgba(176, 107, 255, .78), 0 0 38px rgba(196, 107, 255, .42); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-aurora, .seasonal-aurora-veil, html[data-season="winter"] #home img.profile-img { animation: none !important; }
+  .seasonal-aurora-green { opacity: .8; }
+  .seasonal-aurora-cyan { opacity: .35; }
+  .seasonal-aurora-violet { opacity: .45; }
+}
+
+/* Halloween v6: mehrschichtige, sanft atmende mystische Aura ums Profilbild (kein Grün) */
+.seasonal-haura { transform-box: view-box; transform-origin: 150px 150px; }
+.seasonal-haura-night { animation: seasonalHauraNight 6.5s ease-in-out infinite; }
+.seasonal-haura-moon  { animation: seasonalHauraMoon 6.5s ease-in-out infinite; }
+.seasonal-haura-magic { animation: seasonalHauraMagic 6.5s ease-in-out infinite; }
+@keyframes seasonalHauraNight { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(1.025); } }
+@keyframes seasonalHauraMoon  { 0%, 100% { opacity: .35; transform: scale(1.02); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes seasonalHauraMagic { 0%, 100% { opacity: .25; } 30% { opacity: .8; } 70% { opacity: .45; } }
+.seasonal-htwinkle { animation: seasonalHtwinkle 3.2s ease-in-out infinite; }
+@keyframes seasonalHtwinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+html[data-season="halloween"]:not([data-halloween-neon="1"]) #home img.profile-img { animation: seasonalHalloweenAuraEdge 6.5s ease-in-out infinite; }
+@keyframes seasonalHalloweenAuraEdge {
+  0%, 100% { box-shadow: 0 0 7px rgba(236, 226, 255, .75), 0 0 18px rgba(120, 60, 200, .62), 0 0 34px rgba(59, 21, 112, .55); }
+  50%      { box-shadow: 0 0 8px rgba(255, 242, 214, .88), 0 0 18px rgba(255, 214, 150, .50), 0 0 32px rgba(190, 120, 230, .45); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-haura, .seasonal-htwinkle, html[data-season="halloween"]:not([data-halloween-neon="1"]) #home img.profile-img { animation: none !important; }
+}
+
+/* Ostern: Sonnenstrahlen-Kranz dreht sich sehr langsam (36 s pro Umdrehung) und schimmert warm */
+.seasonal-sunrays { transform-box: view-box; transform-origin: 150px 150px; animation: seasonalSunTurn 36s linear infinite, seasonalSunShimmer 4.8s ease-in-out infinite; }
+.seasonal-sunhalo { animation: seasonalSunHalo 4.8s ease-in-out infinite; }
+@keyframes seasonalSunTurn { to { transform: rotate(360deg); } }
+@keyframes seasonalSunShimmer { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
+@keyframes seasonalSunHalo { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .seasonal-sunrays, .seasonal-sunhalo { animation: none !important; } }
+
+/* Geburtstag: harter weißer Ring entfernt, nur frei funkelnde Glitzersternchen als Rahmen */
+html[data-season="birthday"] .profile-img { border-color: transparent; }
+html[data-season="birthday"] #home img.profile-img { animation-name: seasonalBirthdaySoftEdge; }
+@keyframes seasonalBirthdaySoftEdge {
+  0%, 100% { box-shadow: 0 0 6px rgba(255, 236, 190, .55), 0 0 22px rgba(255, 60, 190, .55), 0 0 40px rgba(190, 110, 255, .30); }
+  50%      { box-shadow: 0 0 8px rgba(255, 244, 210, .7), 0 0 30px rgba(255, 80, 200, .65), 0 0 52px rgba(255, 205, 120, .35); }
+}
+.seasonal-btwinkle { animation: seasonalBtwinkle 3s ease-in-out infinite; }
+@keyframes seasonalBtwinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.82); } }
+@media (prefers-reduced-motion: reduce) { .seasonal-btwinkle { animation: none !important; } }
+
+/* Winter v7: fließende, wogende Polarlicht-Bänder ums Profilbild – kräftig & klar sichtbar */
+.seasonal-awave { transform-box: view-box; transform-origin: 150px 150px; }
+.seasonal-awave-g1 { animation: seasonalAwaveCW1 7s linear infinite, seasonalAwaveBreath 3.7s ease-in-out infinite; }
+.seasonal-awave-c1 { animation: seasonalAwaveCCW1 8.5s linear infinite, seasonalAwaveBreath 4.3s ease-in-out -1.5s infinite; }
+.seasonal-awave-v1 { animation: seasonalAwaveCW2 10s linear infinite, seasonalAwaveBreath 3.1s ease-in-out -2.2s infinite; }
+.seasonal-awave-gc { animation: seasonalAwaveCCW2 6s linear infinite, seasonalAwaveBreath 2.9s ease-in-out -0.8s infinite; }
+.seasonal-awave-cv { animation: seasonalAwaveCW3 7.5s linear infinite, seasonalAwaveBreath 3.4s ease-in-out -2.8s infinite; }
+.seasonal-awave-v2 { animation: seasonalAwaveCCW3 5.5s linear infinite, seasonalAwaveBreath 3.4s ease-in-out -1.2s infinite; }
+@keyframes seasonalAwaveCW1  { to { transform: rotate(360deg); } }
+@keyframes seasonalAwaveCCW1 { to { transform: rotate(-360deg); } }
+@keyframes seasonalAwaveCW2  { to { transform: rotate(360deg); } }
+@keyframes seasonalAwaveCCW2 { to { transform: rotate(-360deg); } }
+@keyframes seasonalAwaveCW3  { to { transform: rotate(360deg); } }
+@keyframes seasonalAwaveCCW3 { to { transform: rotate(-360deg); } }
+@keyframes seasonalAwaveBreath { 0%, 100% { opacity: 1; } 50% { opacity: .7; } }
+.seasonal-awave-core { stroke-dasharray: 300 70 180 90; animation: seasonalAwaveFlow 2.6s linear infinite; }
+.seasonal-awave-c1 .seasonal-awave-core, .seasonal-awave-gc .seasonal-awave-core, .seasonal-awave-v2 .seasonal-awave-core { animation-direction: reverse; animation-duration: 3.1s; }
+@keyframes seasonalAwaveFlow { to { stroke-dashoffset: -640; } }
+
+/* Ostern: niedliches Ohren-Wackeln/-Abknicken + Blinzeln/Zwinkern der beiden Häschen (versetzt) */
+.es-ear-l, .es-ear-r { transform-box: view-box; }
+.es-ear-l { transform-origin: -9px -19px; }
+.es-ear-r { transform-origin: 9px -19px; }
+.es-bunny-left .es-ear-l { animation: esEarWiggleL 4.6s ease-in-out .4s infinite; }
+.es-bunny-left .es-ear-r { animation: esEarWiggleR 4.6s ease-in-out .55s infinite; }
+.es-bunny-right .es-ear-r { animation: esEarWiggleR 5.2s ease-in-out 2.3s infinite; }
+.es-bunny-right .es-ear-l { animation: esEarWiggleL 5.2s ease-in-out 2.45s infinite; }
+@keyframes esEarWiggleL { 0%, 14%, 100% { transform: rotate(0deg); } 4% { transform: rotate(-20deg); } 7% { transform: rotate(9deg); } 10% { transform: rotate(-13deg); } 12% { transform: rotate(3deg); } }
+@keyframes esEarWiggleR { 0%, 14%, 100% { transform: rotate(0deg); } 4% { transform: rotate(17deg); } 7% { transform: rotate(-8deg); } 10% { transform: rotate(11deg); } 12% { transform: rotate(-3deg); } }
+.es-eye { transform-box: fill-box; transform-origin: 50% 50%; }
+.es-lid { opacity: 0; }
+.es-bunny-left .es-eye-l { animation: esBlink 4.6s linear 1.5s infinite; }
+.es-bunny-left .es-eye-r { animation: esBlink 4.6s linear 1.5s infinite; }
+.es-bunny-left .es-lid-l, .es-bunny-left .es-lid-r { animation: esLid 4.6s linear 1.5s infinite; }
+.es-bunny-right .es-eye-r { animation: esBlink 5.2s linear 3.4s infinite; }
+.es-bunny-right .es-eye-l { animation: esWinkHold 5.2s linear 3.4s infinite; }
+.es-bunny-right .es-lid-r { animation: esLid 5.2s linear 3.4s infinite; }
+.es-bunny-right .es-lid-l { animation: esLidHold 5.2s linear 3.4s infinite; }
+@keyframes esBlink { 0%, 3.2%, 100% { transform: scaleY(1); opacity: 1; } 1.2%, 2.2% { transform: scaleY(.08); opacity: 0; } }
+@keyframes esLid { 0%, 3.2%, 100% { opacity: 0; } 1.2%, 2.2% { opacity: 1; } }
+@keyframes esWinkHold { 0%, 9%, 100% { transform: scaleY(1); opacity: 1; } 1.2%, 7.5% { transform: scaleY(.08); opacity: 0; } }
+@keyframes esLidHold { 0%, 9%, 100% { opacity: 0; } 1.2%, 7.5% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-awave, .seasonal-awave-core, .es-ear-l, .es-ear-r, .es-eye, .es-lid { animation: none !important; }
+}
