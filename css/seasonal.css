@@ -1,0 +1,250 @@
+/*!
+ * seasonal.css – Saison-/Event-Design für www.inasilja.me (Runde 2)
+ * Greift NUR, wenn <html data-season="…"> gesetzt ist (siehe seasonal.js).
+ * Alle Ebenen sind rein dekorativ (pointer-events:none) und liegen hinter dem Inhalt,
+ * über dem Sternen-Hintergrund (#starfield, z-index:-1).
+ */
+
+.seasonal-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Sanfter, warmer Lichtschleier – lässt Pink/Cyan von Ina klar durchscheinen */
+html[data-season="christmas"] .seasonal-glow {
+  background:
+    radial-gradient(120% 45% at 50% -6%, rgba(255, 226, 180, .30) 0%, rgba(255, 214, 236, .14) 40%, rgba(255, 214, 236, 0) 72%),
+    radial-gradient(70% 40% at 0% 100%, rgba(255, 229, 255, .18) 0%, rgba(255, 229, 255, 0) 70%),
+    radial-gradient(70% 40% at 100% 100%, rgba(112, 212, 247, .14) 0%, rgba(112, 212, 247, 0) 70%);
+}
+html[data-season="newyear"] .seasonal-glow {
+  background:
+    radial-gradient(110% 50% at 50% -8%, rgba(255, 226, 170, .26) 0%, rgba(255, 214, 236, .12) 40%, rgba(255, 214, 236, 0) 72%),
+    radial-gradient(80% 45% at 50% 108%, rgba(255, 214, 150, .20) 0%, rgba(255, 200, 230, .08) 45%, rgba(255, 200, 230, 0) 75%);
+}
+
+/* ── Lichterkette oben: gut sichtbare, warm glühende Birnchen ── */
+.seasonal-lights {
+  inset: 0 0 auto 0;
+  height: 92px;
+}
+@media (max-width: 599px) {
+  .seasonal-lights { height: 118px; }
+}
+.seasonal-lights svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.seasonal-lights .bulb { animation: seasonalBulb 3.2s ease-in-out infinite; }
+.seasonal-lights .bulb-gold  .core { stroke: rgba(184, 118, 20, .55); stroke-width: .7; }
+.seasonal-lights .bulb-pink  .core { stroke: rgba(190, 20, 140, .5); stroke-width: .7; }
+.seasonal-lights .bulb-white .core { stroke: rgba(200, 150, 60, .45); stroke-width: .7; }
+.seasonal-lights .bulb-gold  .core { filter: drop-shadow(0 0 4px #ffd27a) drop-shadow(0 0 9px rgba(255, 196, 100, .9)); }
+.seasonal-lights .bulb-pink  .core { filter: drop-shadow(0 0 4px #ff8fdd) drop-shadow(0 0 9px rgba(255, 110, 210, .85)); }
+.seasonal-lights .bulb-white .core { filter: drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 9px rgba(255, 250, 235, .9)); }
+html[data-season="newyear"] .seasonal-lights { opacity: .85; }
+
+@keyframes seasonalBulb {
+  0%, 100% { opacity: .86; }
+  50%      { opacity: 1; }
+}
+
+/* ── Weihnachtssterne im Header-Bereich ── */
+.seasonal-stars .hs {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  animation: seasonalTwinkle 3.4s ease-in-out infinite;
+}
+.seasonal-stars .hs svg, .seasonal-ring .rg svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hs-gold  svg { fill: #ffe3a3; filter: drop-shadow(0 0 4px #ffd27a) drop-shadow(0 0 10px rgba(255, 200, 120, .75)); }
+.hs-white svg { fill: #ffffff; filter: drop-shadow(0 0 4px #e6f9ff) drop-shadow(0 0 9px rgba(112, 245, 255, .6)); }
+.hs-pink  svg { fill: #ffd0f1; filter: drop-shadow(0 0 4px #ff8fdd) drop-shadow(0 0 9px rgba(255, 0, 170, .5)); }
+
+@keyframes seasonalTwinkle {
+  0%, 100% { opacity: .45; transform: translate(-50%, -50%) scale(.82) rotate(0deg); }
+  50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.08) rotate(12deg); }
+}
+
+/* ── Schimmer-Ring um das Profilbild (liegt hinter dem Bild) ── */
+.seasonal-ring {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+}
+#home img.profile-img { position: relative; z-index: 1; }
+.seasonal-ring-glow {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 170, 0) 61%, rgba(255, 220, 150, .62) 64.5%, rgba(255, 196, 225, .34) 69%, rgba(112, 212, 247, .12) 76%, rgba(255, 255, 255, 0) 84%);
+  animation: seasonalRingGlow 3.6s ease-in-out infinite;
+}
+.seasonal-ring::before {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 226, 160, .95);
+  box-shadow: 0 0 8px rgba(255, 214, 140, 1), 0 0 20px rgba(255, 196, 120, .75), 0 0 34px rgba(255, 170, 225, .35), inset 0 0 8px rgba(255, 230, 180, .7);
+}
+.seasonal-ring-orbit {
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  animation: seasonalOrbit 48s linear infinite;
+}
+.seasonal-ring .rd {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  animation: seasonalDot 2.6s ease-in-out infinite;
+}
+.rd-gold  { background: #ffe2a1; box-shadow: 0 0 6px #ffd27a, 0 0 14px rgba(255, 200, 120, .9); }
+.rd-pink  { background: #ffd0f1; box-shadow: 0 0 6px #ff8fdd, 0 0 14px rgba(255, 102, 204, .8); }
+.rd-white { background: #ffffff; box-shadow: 0 0 6px #ffffff, 0 0 14px rgba(112, 245, 255, .75); }
+.seasonal-ring .rg {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  animation: seasonalTwinkle 3s ease-in-out infinite;
+}
+.rg-gold  svg { fill: #ffe3a3; filter: drop-shadow(0 0 4px #ffd27a) drop-shadow(0 0 10px rgba(255, 200, 120, .8)); }
+.rg-white svg { fill: #ffffff; filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px rgba(112, 245, 255, .65)); }
+.rg-pink  svg { fill: #ffd0f1; filter: drop-shadow(0 0 4px #ff8fdd) drop-shadow(0 0 9px rgba(255, 0, 170, .55)); }
+
+@keyframes seasonalRingGlow {
+  0%, 100% { opacity: .7; transform: scale(1); }
+  50%      { opacity: 1;  transform: scale(1.035); }
+}
+@keyframes seasonalOrbit { to { transform: rotate(360deg); } }
+@keyframes seasonalDot {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: 1; }
+}
+
+/* ── Saison-Badge oben links (DE/EN-Umschalter sitzt oben rechts) ── */
+.seasonal-badge {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  z-index: 5;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 9px;
+  border-radius: 999px;
+  font-family: var(--main-font), 'Comic Neue', sans-serif;
+  font-weight: 700;
+  font-size: .82rem;
+  line-height: 1;
+  letter-spacing: .03em;
+  color: #fff;
+  white-space: nowrap;
+  background: color-mix(in srgb, #000 28%, transparent);
+  border: 1px solid rgba(255, 226, 190, .55);
+  box-shadow: 0 0 12px rgba(255, 214, 170, .35), inset 0 0 10px rgba(255, 217, 243, .18);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  text-shadow: 0 0 6px rgba(255, 226, 190, .8);
+  animation: seasonalBadgeIn 1.4s ease-out both;
+}
+.seasonal-badge-icon { display: inline-flex; width: 15px; height: 15px; color: #ffe6bf; filter: drop-shadow(0 0 4px rgba(255, 214, 160, .9)); }
+.seasonal-badge-icon-sm { width: 9px; height: 9px; opacity: .85; }
+.seasonal-badge-icon svg { width: 100%; height: 100%; display: block; }
+.seasonal-badge-short { display: none; }
+html[data-season="newyear"] .seasonal-badge {
+  border-color: rgba(255, 220, 160, .7);
+  box-shadow: 0 0 14px rgba(255, 206, 130, .45), inset 0 0 10px rgba(255, 226, 170, .2);
+}
+
+/* Schmale Handys (≤ 380 px): kompakte Badge-Texte, damit Abstand zum DE • EN-Umschalter bleibt */
+@media (max-width: 380px) {
+  .seasonal-badge { font-size: .78rem; padding: 5px 9px 5px 8px; gap: 5px; }
+  .seasonal-badge-full { display: none; }
+  .seasonal-badge-short { display: inline; }
+}
+
+@keyframes seasonalBadgeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-lights .bulb,
+  .seasonal-stars .hs,
+  .seasonal-ring-glow,
+  .seasonal-ring-orbit,
+  .seasonal-ring .rd,
+  .seasonal-ring .rg,
+  .seasonal-badge { animation: none; }
+}
+
+/* ══ Runde 3: saisonale Hintergründe & Weihnachts-Girlande ══════════════════ */
+
+/* Weihnachten: gemütliche Winternacht – tiefes Tannengrün mit warmem Samt-Burgunder/Gold-Schimmer */
+html[data-season="christmas"] #starfield {
+  background:
+    radial-gradient(120% 55% at 50% -10%, rgba(255, 206, 130, .20) 0%, rgba(255, 190, 120, .06) 45%, rgba(255, 190, 120, 0) 70%),
+    radial-gradient(90% 50% at 50% 108%, rgba(140, 26, 52, .55) 0%, rgba(110, 20, 44, .22) 45%, rgba(110, 20, 44, 0) 75%),
+    radial-gradient(70% 45% at 0% 60%, rgba(20, 90, 60, .35) 0%, rgba(20, 90, 60, 0) 70%),
+    linear-gradient(180deg, #06140f 0%, #0a231a 32%, #0e2a20 58%, #1d1622 82%, #160f1a 100%);
+  background-size: auto;
+  animation: none;
+}
+/* Silvester: eleganter Mitternachts-Sternenhimmel */
+html[data-season="newyear"] #starfield {
+  background:
+    radial-gradient(90% 50% at 50% 0%, rgba(120, 90, 200, .16) 0%, rgba(120, 90, 200, 0) 65%),
+    radial-gradient(80% 45% at 50% 105%, rgba(255, 200, 140, .10) 0%, rgba(255, 200, 140, 0) 70%),
+    linear-gradient(180deg, #070918 0%, #120e2b 38%, #1d1238 68%, #0b0e20 100%);
+  background-size: auto;
+  animation: none;
+}
+html[data-season="christmas"] .seasonal-glow {
+  background:
+    radial-gradient(120% 40% at 50% -6%, rgba(255, 214, 150, .16) 0%, rgba(255, 214, 150, 0) 70%),
+    radial-gradient(60% 30% at 0% 100%, rgba(160, 30, 60, .18) 0%, rgba(160, 30, 60, 0) 70%),
+    radial-gradient(60% 30% at 100% 100%, rgba(30, 110, 70, .16) 0%, rgba(30, 110, 70, 0) 70%);
+}
+html[data-season="newyear"] .seasonal-glow {
+  background: radial-gradient(100% 45% at 50% -8%, rgba(150, 130, 230, .10) 0%, rgba(150, 130, 230, 0) 70%);
+}
+
+/* Tannengirlande */
+.seasonal-garland { height: 120px; }
+@media (max-width: 599px) { .seasonal-garland { height: 150px; } }
+.seasonal-garland svg { filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .35)); }
+.seasonal-lights .bulb-ruby .core { stroke: rgba(150, 20, 60, .55); stroke-width: .7; }
+.seasonal-lights .bulb-ruby .core { filter: drop-shadow(0 0 4px #ff6b8f) drop-shadow(0 0 10px rgba(255, 60, 110, .85)); }
+
+/* Halbkranz um das Profilbild */
+.seasonal-wreath {
+  position: absolute;
+  max-width: none;
+  left: 50%;
+  top: 50%;
+  width: 146%;
+  height: 146%;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(255, 220, 150, .28)) drop-shadow(0 2px 4px rgba(0, 0, 0, .35));
+}
+html[data-season="christmas"] .seasonal-ring-glow {
+  inset: -26px;
+  background: radial-gradient(circle, rgba(255, 226, 170, 0) 58%, rgba(255, 214, 140, .55) 63%, rgba(255, 190, 120, .26) 70%, rgba(200, 60, 90, .10) 78%, rgba(255, 255, 255, 0) 86%);
+}
+html[data-season="christmas"] .seasonal-ring::before {
+  border-color: rgba(255, 226, 160, .9);
+  box-shadow: 0 0 10px rgba(255, 214, 140, .95), 0 0 24px rgba(255, 196, 120, .6), 0 0 40px rgba(255, 170, 120, .25);
+}
+
+/* Badge auf dunklem Grund: etwas satteres Glas mit Goldkante */
+html[data-season="christmas"] .seasonal-badge,
+html[data-season="newyear"] .seasonal-badge {
+  background: color-mix(in srgb, #000 38%, transparent);
+  border-color: rgba(255, 222, 170, .7);
+}
