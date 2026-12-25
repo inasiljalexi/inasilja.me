@@ -796,3 +796,141 @@ html[data-season="karneval"] .seasonal-badge-icon {
   .seasonal-karneval-streamers .ks-ribbon,
   .seasonal-ktwinkle { animation: none !important; }
 }
+
+/* ══ Sanfte Bewegung der VORHANDENEN Profilbild-Ornamente (Valentinstag, Halloween, Geburtstag) ══
+   Nur In-Place-Bewegung (Wippen, Wiegen, Schweben, Funkeln) – keine neuen Ringe, kein Design-Wechsel. */
+.gm-bob { animation: gmBob 3s ease-in-out infinite; }
+@keyframes gmBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.gm-float { animation: gmFloat 3.8s ease-in-out infinite; }
+@keyframes gmFloat { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(1.2px, -3px); } }
+.gm-sway { transform-box: view-box; animation: gmSway 4s ease-in-out infinite; }
+@keyframes gmSway { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+.gm-twinkle { transform-box: view-box; animation: gmTwinkle 2.6s ease-in-out infinite; }
+@keyframes gmTwinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .3; transform: scale(.55); } }
+.gm-shimmer { animation: gmShimmer 3.6s ease-in-out infinite; }
+@keyframes gmShimmer { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+.gm-flap { transform-box: view-box; animation: gmFlap .7s ease-in-out infinite; }
+@keyframes gmFlap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.68); } }
+@media (prefers-reduced-motion: reduce) {
+  .gm-bob, .gm-float, .gm-sway, .gm-twinkle, .gm-shimmer, .gm-flap { animation: none !important; }
+}
+
+/* Silvester: nur zarte funkelnde Champagner-Gold- & Silber-Mini-Sternchen ums Profilbild (kein Ring, kein Rahmen) */
+html[data-season="newyear"] .seasonal-ring::before { display: none; }
+.gm-nyfloat { position: absolute; width: 0; height: 0; animation: gmNyFloat 4.2s ease-in-out infinite; }
+.gm-nyfloat .rg { position: absolute; }
+.gm-nyfloat .rg.gm-nytw { animation: gmNyTw 2.2s ease-in-out infinite; }
+@keyframes gmNyTw {
+  0%, 100% { opacity: .38; transform: translate(-50%, -50%) scale(.62); }
+  50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.12); }
+}
+.gm-nyfloat .rg-silver svg { fill: #f4f6fb; filter: drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 8px rgba(214, 222, 236, .9)); }
+@keyframes gmNyFloat { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(1px, -3px); } }
+@media (prefers-reduced-motion: reduce) { .gm-nyfloat, .gm-nyfloat .rg.gm-nytw { animation: none !important; } .gm-nyfloat .rg.gm-nytw { opacity: .9; } }
+
+/* ══ Deutlich sichtbare Bewegung ums Profilbild: Valentinstag, Geburtstag, Halloween ══
+   Nur die vorhandenen Ornamente bewegen sich stärker, plus kleine aufsteigende Partikel.
+   Kein neuer Rand, kein kreisender Ladekreis. */
+.vl-float, .vl-beat, .vl-spark, .vl-rise, .bd-float, .bd-twinkle, .bd-pop, .hw-drift, .hw-moon, .hw-swoop, .hw-flap, .hw-star, .hw-wisp { transform-box: view-box; }
+
+/* Valentinstag: Herzen schweben, wiegen sich und schlagen wie ein Herz */
+.vl-float { animation: vlFloatA 3s ease-in-out infinite; }
+.vl-f1 { animation-name: vlFloatB; }
+.vl-f2 { animation-name: vlFloatC; }
+@keyframes vlFloatA { 0%, 100% { transform: translate(-5px, 8px); } 50% { transform: translate(6px, -9px); } }
+@keyframes vlFloatB { 0%, 100% { transform: translate(6px, 7px); } 50% { transform: translate(-6px, -9px); } }
+@keyframes vlFloatC { 0%, 100% { transform: translate(0, 9px); } 50% { transform: translate(3px, -8px); } }
+.vl-beat { animation: vlBeat 2.6s ease-in-out infinite; }
+@keyframes vlBeat {
+  0%, 100% { transform: scale(.88) rotate(-12deg); }
+  16%      { transform: scale(1.18) rotate(4deg); }
+  30%      { transform: scale(.94) rotate(-6deg); }
+  44%      { transform: scale(1.12) rotate(12deg); }
+  62%      { transform: scale(.9) rotate(-8deg); }
+}
+.vl-spark { animation: vlSpark 2.2s ease-in-out infinite; }
+@keyframes vlSpark { 0%, 100% { opacity: .15; transform: scale(.35); } 50% { opacity: 1; transform: scale(1.45); } }
+.vl-rise { animation: vlRiseL 3.4s ease-in-out infinite; opacity: 0; }
+.vl-r1 { animation-name: vlRiseR; }
+@keyframes vlRiseL {
+  0%   { opacity: 0; transform: translate(0, 12px) scale(.55); }
+  18%  { opacity: 1; transform: translate(-4px, 2px) scale(1); }
+  55%  { opacity: .95; transform: translate(5px, -18px) scale(1.05); }
+  100% { opacity: 0; transform: translate(-3px, -40px) scale(.8); }
+}
+@keyframes vlRiseR {
+  0%   { opacity: 0; transform: translate(0, 12px) scale(.55); }
+  18%  { opacity: 1; transform: translate(4px, 2px) scale(1); }
+  55%  { opacity: .95; transform: translate(-5px, -18px) scale(1.05); }
+  100% { opacity: 0; transform: translate(3px, -40px) scale(.8); }
+}
+
+/* Geburtstag: Sterne funkeln, pulsieren, drehen sich und schweben; Konfetti poppt nach außen/oben */
+.bd-float { animation: bdFloatA 2.4s ease-in-out infinite; }
+.bd-f1 { animation-name: bdFloatB; }
+.bd-f2 { animation-name: bdFloatC; }
+@keyframes bdFloatA { 0%, 100% { transform: translate(-4px, 7px); } 50% { transform: translate(5px, -8px); } }
+@keyframes bdFloatB { 0%, 100% { transform: translate(5px, 6px); } 50% { transform: translate(-5px, -9px); } }
+@keyframes bdFloatC { 0%, 100% { transform: translate(0, 8px); } 50% { transform: translate(2px, -8px); } }
+.bd-twinkle { animation: bdTwinkle 2.2s ease-in-out infinite; }
+@keyframes bdTwinkle {
+  0%, 100% { opacity: .35; transform: scale(.65) rotate(-28deg); }
+  50%      { opacity: 1;   transform: scale(1.3) rotate(28deg); }
+}
+.bd-pop { animation: bdPopL 2.6s ease-out infinite; opacity: 0; }
+.bd-pr { animation-name: bdPopR; }
+@keyframes bdPopL {
+  0%   { opacity: 0; transform: translate(10px, 8px) scale(.2) rotate(0deg); }
+  16%  { opacity: 1; transform: translate(2px, 0) scale(1.25) rotate(-20deg); }
+  40%  { opacity: 1; transform: translate(-10px, -12px) scale(1) rotate(-70deg); }
+  100% { opacity: 0; transform: translate(-26px, -36px) scale(.7) rotate(-160deg); }
+}
+@keyframes bdPopR {
+  0%   { opacity: 0; transform: translate(-10px, 8px) scale(.2) rotate(0deg); }
+  16%  { opacity: 1; transform: translate(-2px, 0) scale(1.25) rotate(20deg); }
+  40%  { opacity: 1; transform: translate(10px, -12px) scale(1) rotate(70deg); }
+  100% { opacity: 0; transform: translate(26px, -36px) scale(.7) rotate(160deg); }
+}
+
+/* Halloween: Fledermäuse sausen, wippen, kippen und schlagen mit den Flügeln; Monde & Sterne pulsieren */
+.hw-swoop { animation: hwSwoopA 2.6s ease-in-out infinite; }
+.hw-s1 { animation-name: hwSwoopB; }
+@keyframes hwSwoopA { 0%, 100% { transform: translate(-10px, 7px) rotate(-16deg); } 50% { transform: translate(11px, -8px) rotate(16deg); } }
+@keyframes hwSwoopB { 0%, 100% { transform: translate(10px, -7px) rotate(16deg); } 50% { transform: translate(-11px, 8px) rotate(-16deg); } }
+.hw-flap { animation: hwFlap .55s ease-in-out infinite; }
+@keyframes hwFlap { 0%, 100% { transform: scaleY(1) scaleX(1); } 50% { transform: scaleY(.42) scaleX(.9); } }
+.hw-drift { animation: hwDrift 2.8s ease-in-out infinite; }
+@keyframes hwDrift { 0%, 100% { transform: translate(-3px, 6px); } 50% { transform: translate(4px, -7px); } }
+.hw-moon { animation: hwMoon 2.6s ease-in-out infinite; }
+@keyframes hwMoon { 0%, 100% { opacity: .5; transform: scale(.8) rotate(-8deg); } 50% { opacity: 1; transform: scale(1.25) rotate(8deg); } }
+.hw-star { animation: hwStar 2.1s ease-in-out infinite; }
+@keyframes hwStar { 0%, 100% { opacity: .2; transform: scale(.45) rotate(-20deg); } 50% { opacity: 1; transform: scale(1.4) rotate(20deg); } }
+.hw-wisp { animation: hwWispL 3.2s ease-in-out infinite; opacity: 0; }
+.hw-w1 { animation-name: hwWispR; }
+@keyframes hwWispL {
+  0%   { opacity: 0; transform: translate(0, 10px) scale(.5); }
+  15%  { opacity: 1; transform: translate(-7px, 0) scale(1); }
+  40%  { opacity: .85; transform: translate(7px, -14px) scale(.9); }
+  65%  { opacity: 1; transform: translate(-6px, -28px) scale(1.05); }
+  100% { opacity: 0; transform: translate(4px, -44px) scale(.6); }
+}
+@keyframes hwWispR {
+  0%   { opacity: 0; transform: translate(0, 10px) scale(.5); }
+  15%  { opacity: 1; transform: translate(7px, 0) scale(1); }
+  40%  { opacity: .85; transform: translate(-7px, -14px) scale(.9); }
+  65%  { opacity: 1; transform: translate(6px, -28px) scale(1.05); }
+  100% { opacity: 0; transform: translate(-4px, -44px) scale(.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vl-float, .vl-beat, .vl-spark, .vl-rise, .bd-float, .bd-twinkle, .bd-pop, .hw-drift, .hw-moon, .hw-swoop, .hw-flap, .hw-star, .hw-wisp { animation: none !important; }
+  .vl-rise, .bd-pop, .hw-wisp { opacity: .85; }
+}
+
+/* Halloween: die Mondsicheln kreisen langsam & magisch ums Profilbild (18 s pro Runde), bleiben dabei sanft aufrecht */
+.hw-orbit, .hw-upright { transform-box: view-box; }
+.hw-orbit { transform-origin: 150px 150px; animation: hwOrbit 18s linear infinite; }
+.hw-upright { animation: hwUpright 18s linear infinite; }
+@keyframes hwOrbit { to { transform: rotate(360deg); } }
+@keyframes hwUpright { to { transform: rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) { .hw-orbit, .hw-upright { animation: none !important; } }

@@ -199,7 +199,14 @@
 
   var state = resolve();
   var root = document.documentElement;
-  if (!state.id) return;
+  if (!state.id) {
+    // Default-Look (kein Event aktiv, auch ?season=none): nur dezentes Tipp-Easter-Egg, sonst kein zusätzliches DOM.
+    var bootDefaultTap = function () { setupSeasonTapEggs('default'); };
+    if (document.body) bootDefaultTap();
+    else document.addEventListener('DOMContentLoaded', bootDefaultTap);
+    window.InaSiljaSeasonal = { active: state.id, events: EVENTS, today: state.today };
+    return;
+  }
   root.setAttribute('data-season', state.id);
   if (HALLOWEEN_NEON && state.id === 'halloween') root.setAttribute('data-halloween-neon', '1');
 
@@ -288,7 +295,7 @@
       } catch (e) { /* egal */ }
     }
 
-    if (state.id !== 'newyear') watchProfileRing();
+    watchProfileRing(); // Silvester: nur zarte funkelnde Mini-Sternchen ums Profilbild (kein Ring)
 
     if (state.id === 'newyear') startFireworks(canvas);
     else if (state.id === 'winter') startWinter(canvas);
@@ -298,6 +305,8 @@
     else if (state.id === 'halloween') startHalloween(canvas);
     else if (state.id === 'karneval') startKarneval(canvas);
     else startSnow(canvas);
+
+    setupSeasonTapEggs(state.id);
   }
 
   function fillBadge(badge, cfg) {
@@ -965,11 +974,12 @@
       var hcols = ['#ff6fc0', '#ffffff', '#ffb3e0', '#ffe3a8', '#ff3fa6'];
       for (var h = 0; h < 15; h++) {
         var Ph = pol(h * 24 + (rnd() - 0.5) * 8, R0 + 8 + rnd() * 7);
-        out += heart(Ph[0], Ph[1], 0.75 + rnd() * 0.75, (rnd() - 0.5) * 50, hcols[h % 5], 0.95);
+        out += '<g class="vl-float vl-f' + (h % 3) + '" style="animation-duration:' + (2.4 + rnd() * 1.0).toFixed(2) + 's;animation-delay:' + (-rnd() * 3).toFixed(2) + 's"><g class="vl-beat" style="transform-origin:' + f(Ph[0]) + 'px ' + f(Ph[1]) + 'px;animation-duration:' + (2.4 + rnd() * 1.2).toFixed(2) + 's;animation-delay:' + (-rnd() * 3).toFixed(2) + 's">' +
+          heart(Ph[0], Ph[1], 0.75 + rnd() * 0.75, (rnd() - 0.5) * 50, hcols[h % 5], 0.95) + '</g></g>';
       }
       for (h = 0; h < 18; h++) {
         var Pf2 = pol(rnd() * 360, R0 + 5 + rnd() * 13);
-        out += '<circle cx="' + f(Pf2[0]) + '" cy="' + f(Pf2[1]) + '" r="' + f(0.7 + rnd() * 0.9) + '" fill="' + (h % 2 ? '#fff' : '#ffd0ec') + '" opacity=".85"/>';
+        out += '<g class="vl-spark" style="transform-origin:' + f(Pf2[0]) + 'px ' + f(Pf2[1]) + 'px;animation-duration:' + (1.8 + rnd() * 1.2).toFixed(2) + 's;animation-delay:' + (-rnd() * 3).toFixed(2) + 's"><circle cx="' + f(Pf2[0]) + '" cy="' + f(Pf2[1]) + '" r="' + f(1.1 + rnd() * 1.1) + '" fill="' + (h % 2 ? '#fff' : '#ffd0ec') + '" opacity=".85"/></g>';
       }
     } else if (id === 'birthday') {
       // Leuchtender Party-Glanz + funkelnde Glitzersternchen rund ums Profilbild
@@ -986,7 +996,7 @@
         return '<path d="' + pts + ' Z" fill="' + col + '" opacity="' + op + '"/>';
       }
       function twk(x, y, inner, dur) {
-        return '<g class="seasonal-btwinkle" style="animation-duration:' + f(dur) + 's;animation-delay:' + f(-rnd() * 6) + 's;transform-origin:' + f(x) + 'px ' + f(y) + 'px">' + inner + '</g>';
+        return '<g class="bd-float bd-f' + (Math.floor((x + y) % 3)) + '" style="animation-duration:' + (1.9 + rnd() * 1.0).toFixed(2) + 's;animation-delay:' + (-rnd() * 3).toFixed(2) + 's"><g class="bd-twinkle" style="animation-duration:' + (1.8 + rnd() * 1.2).toFixed(2) + 's;animation-delay:' + f(-rnd() * 6) + 's;transform-origin:' + f(x) + 'px ' + f(y) + 'px">' + inner + '</g></g>';
       }
       var scols = ['#fff3b8', '#ffffff', '#ffd0f2', '#ffe07a', '#e6c8ff', '#ff9fe0'];
       // Tiefe: ferne, kleine, weichere Sternchen weiter außen
@@ -1046,23 +1056,25 @@
       var cr = [[-62, 14, 8.4, -35], [172, 14, 7.6, 145], [118, 14, 7.2, 100]];
       for (var ci = 0; ci < cr.length; ci++) {
         var Pc = pol(cr[ci][0], R0 + cr[ci][1]);
-        out += crescent(Pc[0], Pc[1], cr[ci][2], cr[ci][3]);
+        out += '<g class="hw-orbit"><g class="hw-upright" style="transform-origin:' + f(Pc[0]) + 'px ' + f(Pc[1]) + 'px"><g class="hw-drift" style="animation-duration:' + (2.6 + ci * 0.3).toFixed(2) + 's;animation-delay:' + (-ci * 0.9).toFixed(2) + 's"><g class="hw-moon" style="transform-origin:' + f(Pc[0]) + 'px ' + f(Pc[1]) + 'px;animation-duration:' + (2.2 + ci * 0.4).toFixed(2) + 's;animation-delay:' + (-ci * 0.7).toFixed(2) + 's">' +
+          crescent(Pc[0], Pc[1], cr[ci][2], cr[ci][3]) + '</g></g></g></g>';
       }
       // winzige Fledermäuse: oben links, rechts, unten rechts – leicht tangential geneigt
       var bt = [[-128, 15, 0.8, -22], [8, 16, 0.88, 12], [58, 15, 0.72, 28], [196, 14, 0.66, -14]];
       for (var bi = 0; bi < bt.length; bi++) {
         var Pb = pol(bt[bi][0], R0 + bt[bi][1]);
-        out += bat(Pb[0], Pb[1], bt[bi][2], bt[bi][3]);
+        out += '<g class="hw-swoop hw-s' + (bi % 2) + '" style="transform-origin:' + f(Pb[0]) + 'px ' + f(Pb[1]) + 'px;animation-duration:' + (2.0 + bi * 0.35).toFixed(2) + 's;animation-delay:' + (-bi * 0.55).toFixed(2) + 's"><g class="hw-flap" style="transform-origin:' + f(Pb[0]) + 'px ' + f(Pb[1]) + 'px;animation-delay:' + (-bi * 0.12).toFixed(2) + 's">' +
+          bat(Pb[0], Pb[1], bt[bi][2] * 1.15, bt[bi][3]) + '</g></g>';
       }
       // funkelnde Sternchen
       var stc = ['#fff4dc', '#ffffff', '#e2c8ff', '#ffe0a6'];
       for (var si = 0; si < 16; si++) {
         var Ps = pol(si * 22.5 + 11 + (rnd() - 0.5) * 8, R0 + 8 + rnd() * 12);
-        out += '<g class="seasonal-htwinkle" style="animation-delay:' + f(-rnd() * 4) + 's;transform-origin:' + f(Ps[0]) + 'px ' + f(Ps[1]) + 'px">' + hstar(Ps[0], Ps[1], 1.8 + rnd() * 2.2, stc[si % 4], f(0.8 + rnd() * 0.2)) + '</g>';
+        out += '<g class="hw-drift" style="animation-duration:' + (2.2 + rnd() * 1.0).toFixed(2) + 's;animation-delay:' + (-rnd() * 3).toFixed(2) + 's"><g class="hw-star" style="animation-duration:' + (1.8 + rnd() * 1.0).toFixed(2) + 's;animation-delay:' + f(-rnd() * 3) + 's;transform-origin:' + f(Ps[0]) + 'px ' + f(Ps[1]) + 'px">' + hstar(Ps[0], Ps[1], 2.4 + rnd() * 2.6, stc[si % 4], f(0.8 + rnd() * 0.2)) + '</g></g>';
       }
       for (si = 0; si < 22; si++) {
         var Pg = pol(rnd() * 360, R0 + 5 + rnd() * 20);
-        out += '<circle cx="' + f(Pg[0]) + '" cy="' + f(Pg[1]) + '" r="' + f(0.5 + rnd() * 0.8) + '" fill="' + (si % 2 ? '#fff6e4' : '#e6d0ff') + '" opacity=".8"/>';
+        out += '<g class="hw-star" style="transform-origin:' + f(Pg[0]) + 'px ' + f(Pg[1]) + 'px;animation-duration:' + (1.6 + rnd() * 1.2).toFixed(2) + 's;animation-delay:' + (-rnd() * 3).toFixed(2) + 's"><circle cx="' + f(Pg[0]) + '" cy="' + f(Pg[1]) + '" r="' + f(0.9 + rnd() * 1.0) + '" fill="' + (si % 2 ? '#fff6e4' : '#e6d0ff') + '" opacity=".8"/></g>';
       }
     } else if (id === 'karneval') {
       // Karneval: kein Halo – der lebendige Funkelrand (Prisma-Rand + Glitzer) wird auf dem Seasonal-Canvas gezeichnet
@@ -1092,6 +1104,38 @@
       out += '<defs><radialGradient id="ad-haunt"><stop offset=".76" stop-color="#39ff14" stop-opacity="0"/><stop offset=".84" stop-color="#39ff14" stop-opacity=".26"/><stop offset=".92" stop-color="#a060ff" stop-opacity=".18"/><stop offset="1" stop-color="#a060ff" stop-opacity="0"/></radialGradient></defs>';
       out += '<circle cx="150" cy="150" r="' + (R0 + 30) + '" fill="url(#ad-haunt)"/>';
     }
+    if (id === 'valentine') {
+      // 6 zarte Mini-Herzchen & Funkelsternchen steigen an den Seiten auf und verblassen (Endlosschleife)
+      var vr = [[24, 214, 'heart', '#ff6fc0'], [18, 150, 'star', '#ffe3a8'], [34, 92, 'heart', '#ffb3e0'],
+        [276, 210, 'heart', '#ff3fa6'], [282, 146, 'star', '#ffffff'], [266, 88, 'heart', '#ffe3a8']];
+      for (var vi = 0; vi < vr.length; vi++) {
+        var v = vr[vi];
+        var vshape = v[2] === 'heart'
+          ? '<path d="M0 4.4 C-6.4 -0.6 -4.7 -6.4 0 -3.1 C4.7 -6.4 6.4 -0.6 0 4.4 Z" fill="' + v[3] + '"/>'
+          : '<path d="M0 -7 Q1.2 -1.2 7 0 Q1.2 1.2 0 7 Q-1.2 1.2 -7 0 Q-1.2 -1.2 0 -7 Z" fill="' + v[3] + '"/>';
+        out += '<g transform="translate(' + v[0] + ',' + v[1] + ')"><g class="vl-rise vl-r' + (vi % 2) + '" style="animation-delay:' + (-vi * 0.62).toFixed(2) + 's">' + vshape + '</g></g>';
+      }
+    } else if (id === 'birthday') {
+      // buntes Konfetti & Funkelsterne, die rund ums Profilbild nach außen/oben poppen und davonschweben
+      var bc = ['#ffe07a', '#ff4fbe', '#7ee7ff', '#ffffff', '#c07bff', '#ff9f43', '#ffe07a', '#ff7ad0'];
+      var bp = [[30, 120, -1], [22, 176, -1], [46, 232, -1], [270, 118, 1], [280, 174, 1], [254, 232, 1], [96, 36, -1], [206, 34, 1]];
+      for (var bi2 = 0; bi2 < bp.length; bi2++) {
+        var bq = bp[bi2], bcol = bc[bi2 % bc.length];
+        var bshape = bi2 % 2
+          ? '<rect x="-3.2" y="-5" width="6.4" height="10" rx="1.2" fill="' + bcol + '"/>'
+          : '<path d="M0 -7.5 Q1.3 -1.3 7.5 0 Q1.3 1.3 0 7.5 Q-1.3 1.3 -7.5 0 Q-1.3 -1.3 0 -7.5 Z" fill="' + bcol + '"/>';
+        out += '<g transform="translate(' + bq[0] + ',' + bq[1] + ')"><g class="bd-pop ' + (bq[2] < 0 ? 'bd-pl' : 'bd-pr') + '" style="animation-delay:' + (-bi2 * 0.41).toFixed(2) + 's;animation-duration:' + (2.4 + (bi2 % 3) * 0.3).toFixed(2) + 's">' + bshape + '</g></g>';
+      }
+    } else if (id === 'halloween') {
+      // 8 geisterhafte violette & bernsteinfarbene Glühwürmchen-Irrlichter, die ums Profilbild nach oben kringeln
+      var wf = [[26, 206, '#c79bff'], [16, 150, '#ffb15a'], [30, 98, '#d8b4ff'], [48, 250, '#ffc46b'],
+        [274, 204, '#ffb15a'], [284, 148, '#c79bff'], [268, 96, '#ffe0a6'], [252, 250, '#d8b4ff']];
+      for (var wi = 0; wi < wf.length; wi++) {
+        var w = wf[wi];
+        out += '<g transform="translate(' + w[0] + ',' + w[1] + ')"><g class="hw-wisp hw-w' + (wi % 2) + '" style="animation-delay:' + (-wi * 0.48).toFixed(2) + 's;animation-duration:' + (3.0 + (wi % 3) * 0.4).toFixed(2) + 's">' +
+          '<circle r="7.5" fill="' + w[2] + '" opacity=".28"/><circle r="4.2" fill="' + w[2] + '" opacity=".6"/><circle r="2.1" fill="#fffaf0"/></g></g>';
+      }
+    }
     return head + out + '</svg>';
   }
 
@@ -1119,6 +1163,27 @@
       for (var k = 0; k < g.length; k++) {
         glints += '<span class="rg rg-' + g[k][3] + '" style="left:' + g[k][0] + '%;top:' + g[k][1] + '%;width:' + g[k][2] + 'px;height:' + g[k][2] + 'px;animation-delay:' + (k * 0.5).toFixed(2) + 's">' +
           '<svg viewBox="0 0 24 24"><path d="' + starPath(12, 12, 11, 4) + '"/></svg></span>';
+      }
+      if (state.id === 'newyear') {
+        // Silvester: dezente Champagner-Gold- & Silber-Mini-Sternchen, funkeln & schweben sanft an Ort und Stelle
+        var nyStars = [[-38, 20, 13, 'silver'], [-16, 26, 16, 'gold'], [8, 19, 12, 'silver'], [32, 25, 15, 'gold'], [56, 19, 12, 'silver'],
+          [80, 26, 15, 'gold'], [104, 19, 12, 'silver'], [128, 25, 16, 'gold'], [152, 19, 12, 'silver'], [176, 26, 15, 'gold'], [200, 20, 13, 'silver'], [222, 24, 12, 'gold']];
+        var ny = '';
+        for (var n = 0; n < nyStars.length; n++) {
+          var ns = nyStars[n], na = ns[0] * Math.PI / 180, nr = 50 + ns[1] * 0.5;
+          var nx = 50 + Math.cos(na) * nr, nyy = 50 + Math.sin(na) * nr;
+          ny += '<span class="gm-nyfloat" style="left:' + nx.toFixed(2) + '%;top:' + nyy.toFixed(2) + '%;animation-delay:' + (-n * 0.37).toFixed(2) + 's">' +
+            '<span class="rg rg-' + ns[3] + ' gm-nytw" style="left:0;top:0;width:' + ns[2] + 'px;height:' + ns[2] + 'px;animation-delay:' + (-n * 0.41).toFixed(2) + 's">' +
+            '<svg viewBox="0 0 24 24"><path d="' + starPath(12, 12, 11, 4) + '"/></svg></span></span>';
+        }
+        ring.innerHTML = ny;
+        img.parentNode.insertBefore(ring, img);
+        place(ring, img);
+        var replaceNy = function () { place(ring, img); };
+        window.addEventListener('resize', replaceNy);
+        if (img.complete) setTimeout(replaceNy, 50); else img.addEventListener('load', replaceNy);
+        if (window.ResizeObserver) { try { new ResizeObserver(replaceNy).observe(img); } catch (e) {} }
+        return true;
       }
       var extra = state.id === 'christmas' ? avatarWreath() : '';
       if (['winter', 'valentine', 'easter', 'birthday', 'karneval'].indexOf(state.id) >= 0) { extra = avatarDecor(state.id); glints = ''; }
@@ -1180,6 +1245,86 @@
       if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
       else if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
     });
+  }
+
+  /* ── Weihnachts-Engelchen: illustriertes blondes Engelchen (Sprite), Fluegel schlagen ── */
+  var angelSprites = null;
+  function loadAngelSprites() {
+    if (angelSprites) return angelSprites;
+    function load(src) {
+      var im = new Image();
+      im.decoding = 'async';
+      im.src = src;
+      return im;
+    }
+    angelSprites = {
+      open: load('/assets/images/seasonal-angel-open.webp'),
+      wink: load('/assets/images/seasonal-angel-wink.webp'),
+      wingL: load('/assets/images/seasonal-angel-wing-l.webp'),
+      wingR: load('/assets/images/seasonal-angel-wing-r.webp')
+    };
+    return angelSprites;
+  }
+  function angelReady(im) { return im && im.complete && im.naturalWidth > 0; }
+
+  // Fluegel hinter dem Koerper: Spitze hebt/senkt sich, Wurzel bleibt an der Schulter.
+  function drawFlappingWing(ctx, img, side, lift, dx, dy, dw, dh) {
+    var sw = img.naturalWidth, sh = img.naturalHeight;
+    var slices = 28;
+    // Sprite-Koordinaten der Schulterwurzel und Fluegelspitze (320er Sprite)
+    var root = side < 0 ? 0.40 : 0.60;
+    var tip = side < 0 ? 0.08 : 0.92;
+    for (var i = 0; i < slices; i++) {
+      var sx0 = (i / slices) * sw;
+      var sx1 = ((i + 1) / slices) * sw;
+      var cx = ((i + 0.5) / slices);
+      var t;
+      if (side < 0) t = (root - cx) / (root - tip);
+      else t = (cx - root) / (tip - root);
+      if (t < 0) t = 0; if (t > 1) t = 1;
+      t = t * t * (3 - 2 * t);
+      var oy = -lift * t * dh;
+      var pad = 0.6 / slices; // kleine Ueberlappung gegen Nahtlinien
+      var a0 = Math.max(0, sx0 - pad * sw);
+      var a1 = Math.min(sw, sx1 + pad * sw);
+      ctx.drawImage(img, a0, 0, a1 - a0, sh,
+        dx + (a0 / sw) * dw, dy + oy, ((a1 - a0) / sw) * dw, dh);
+    }
+  }
+
+  function paintChristmasAngel(ctx, s, flap, alpha, dir, wink) {
+    var spr = loadAngelSprites();
+    if (!angelReady(spr.open) || !angelReady(spr.wingL) || !angelReady(spr.wingR)) return;
+    var d = dir || 1;
+    var beat = Math.sin(flap);
+    // s ist die bisherige Engel-Groesse; Sprite ist quadratisch inkl. Fluegel
+    var size = s * 3.15;
+    var lift = beat * 0.092; // Anteil der Sprite-Hoehe
+    ctx.save();
+    ctx.scale(d, 1);
+    ctx.globalAlpha = alpha;
+    ctx.imageSmoothingEnabled = true;
+    if (ctx.imageSmoothingQuality) ctx.imageSmoothingQuality = 'high';
+
+    var glow = ctx.createRadialGradient(0, 0, size * 0.08, 0, 0, size * 0.62);
+    glow.addColorStop(0, 'rgba(255,236,180,.28)');
+    glow.addColorStop(0.6, 'rgba(255,226,150,.08)');
+    glow.addColorStop(1, 'rgba(255,220,140,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(0, 0, size * 0.62, 0, Math.PI * 2); ctx.fill();
+
+    var dx = -size / 2, dy = -size / 2;
+    drawFlappingWing(ctx, spr.wingL, -1, lift, dx, dy, size, size);
+    drawFlappingWing(ctx, spr.wingR, 1, lift, dx, dy, size, size);
+
+    var wk = wink || 0;
+    ctx.drawImage(spr.open, dx, dy, size, size);
+    if (wk > 0.02 && angelReady(spr.wink)) {
+      ctx.globalAlpha = alpha * Math.min(1, wk);
+      ctx.drawImage(spr.wink, dx, dy, size, size);
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
   }
 
   /* ── Weihnachten: Schneefall mit feinen Schneekristallen ── */
@@ -1256,6 +1401,40 @@
         });
       }
     }
+    // Weihnachten: 3 kleine blonde Engelchen gleiten gemaechlich durch den oberen Himmel
+    var engels = [];
+    if (rich) {
+      for (var ei = 0; ei < 3; ei++) {
+        engels.push({ dir: ei % 2 ? -1 : 1, x: (ei + 0.3) * c.W / 3 + Math.random() * 40,
+          yf: 0.075 + ei * 0.055 + Math.random() * 0.015,
+          s: (mobile ? 18 : 21) + Math.random() * 2, v: (15 + Math.random() * 6) * (ei % 2 ? -1 : 1),
+          ph: Math.random() * 6.28, bob: 5 + Math.random() * 2 });
+      }
+    }
+    var engelTime = 0;
+    function drawEngels(t) {
+      for (var i = 0; i < engels.length; i++) {
+        var e = engels[i];
+        var y = c.H * e.yf + Math.sin(t * 0.8 + e.ph) * e.bob;
+        var fx = e.x + Math.sin(t * 1.6 + e.ph) * e.bob * 0.7;   // sanfte Achter-/Sinusdrift
+        for (var k = 1; k <= 5; k++) {
+          var tx = fx - e.dir * (e.s * 1.6 + k * e.s * 0.5);
+          var ty = y + e.s * 0.5 + Math.sin(t * 2 + k + e.ph) * 2.5;
+          ctx.globalAlpha = 0.7 * (1 - k / 6) * (0.6 + 0.4 * Math.sin(t * 3 + k));
+          ctx.fillStyle = k % 2 ? '#FFE7A0' : '#FFF8E6';
+          ctx.beginPath(); ctx.arc(tx, ty, Math.max(0.9, e.s * 0.1 * (1 - k / 7)), 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.save();
+        ctx.translate(fx, y);
+        ctx.rotate(e.dir * (0.07 + Math.cos(t * 0.8 + e.ph) * 0.05));  // leicht in den Gleitflug geneigt
+        var wper = 2.2 + (e.ph % 0.6);            // Zwinkern alle ~2.2-2.8 s, je Engel versetzt
+        var wp = ((t + e.ph * 0.37) % wper + wper) % wper;
+        var wink = wp < 0.35 ? Math.sin(Math.PI * wp / 0.35) : 0;
+        paintChristmasAngel(ctx, e.s, t * 4.2 + e.ph, 0.96, e.dir, wink);
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
     function draw() {
       ctx.clearRect(0, 0, c.W, c.H);
       for (var i = 0; i < parts.length; i++) {
@@ -1271,6 +1450,7 @@
         ctx.restore();
       }
       ctx.globalAlpha = 1;
+      if (rich) drawEngels(engelTime);
     }
     function step(dt) {
       for (var i = 0; i < parts.length; i++) {
@@ -1280,6 +1460,13 @@
         p.rot += p.vr * dt;
         p.tw += dt * 1.6;
         if (p.y > c.H + 30) { p.y = -24; p.x = Math.random() * c.W; }
+      }
+      engelTime += dt;
+      for (var e2 = 0; e2 < engels.length; e2++) {
+        var eg = engels[e2];
+        eg.x += eg.v * dt;
+        if (eg.v > 0 && eg.x > c.W + eg.s * 3) eg.x = -eg.s * 3;
+        if (eg.v < 0 && eg.x < -eg.s * 3) eg.x = c.W + eg.s * 3;
       }
       draw();
     }
@@ -3022,10 +3209,64 @@
       });
     }
 
+    // Frühlings-Vögelchen im Hintergrund: zarte Silhouetten mit sanftem Flügelschlag, gleiten gemächlich durch den oberen Himmel
+    var birds = [];
+    var birdCols = ['rgba(214,146,28,.82)', 'rgba(236,170,52,.80)', 'rgba(255,250,232,.92)', 'rgba(222,156,40,.80)'];
+    var nBirds = mobile ? 3 : 4;
+    for (var bi = 0; bi < nBirds; bi++) {
+      birds.push({
+        dir: bi % 2 ? -1 : 1,
+        x: Math.random() * c.W,
+        yf: 0.07 + bi * 0.075 + Math.random() * 0.03,   // Anteil der Höhe (oberer Himmel)
+        s: (mobile ? 12 : 15) + Math.random() * 4,
+        v: (14 + Math.random() * 9) * (bi % 2 ? -1 : 1),
+        flap: 5.2 + Math.random() * 1.6,
+        ph: Math.random() * 6.28,
+        bob: 3 + Math.random() * 3,
+        col: birdCols[bi % birdCols.length]
+      });
+    }
+    function drawBird(b, x, y, t) {
+      var s = b.s, w = Math.sin(t * b.flap + b.ph);          // -1..1 Flügelschlag
+      var tipY = -s * (0.15 + 0.62 * w), midY = -s * (0.05 + 0.22 * w);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(b.dir, 1);
+      ctx.rotate(Math.sin(t * 0.7 + b.ph) * 0.06);
+      ctx.strokeStyle = b.col;
+      ctx.lineWidth = Math.max(1.6, s * 0.17);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      // zwei geschwungene Flügel
+      ctx.beginPath();
+      ctx.moveTo(-s * 1.35, tipY);
+      ctx.quadraticCurveTo(-s * 0.62, midY - s * 0.12, 0, s * 0.05);
+      ctx.quadraticCurveTo(s * 0.62, midY - s * 0.12, s * 1.35, tipY);
+      ctx.stroke();
+      // kleiner Körper + Schwänzchen
+      ctx.fillStyle = b.col;
+      ctx.beginPath();
+      ctx.ellipse(s * 0.05, s * 0.08, s * 0.34, s * 0.13, -0.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.22, s * 0.06); ctx.lineTo(-s * 0.62, s * 0.2); ctx.lineTo(-s * 0.2, s * 0.16);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    function drawBirds(t) {
+      for (var i = 0; i < birds.length; i++) {
+        var b = birds[i];
+        var y = c.H * b.yf + Math.sin(t * 0.9 + b.ph) * b.bob;
+        drawBird(b, b.x, y, t);
+      }
+    }
+
     var time = 0;
     function draw() {
       ctx.clearRect(0, 0, c.W, c.H);
       drawBgScene(ctx, c.W, c.H, time);
+      drawBirds(time);
       // Sanfte goldene Frühlingssonnen-Strahlen von oben links
       ctx.save();
       var sun = ctx.createRadialGradient(c.W * 0.18, -10, 10, c.W * 0.18, -10, c.W * 0.95);
@@ -3068,6 +3309,12 @@
 
     function step(dt) {
       time += dt;
+      for (var bi2 = 0; bi2 < birds.length; bi2++) {
+        var bd = birds[bi2];
+        bd.x += bd.v * dt;
+        if (bd.v > 0 && bd.x > c.W + bd.s * 2) bd.x = -bd.s * 2;
+        if (bd.v < 0 && bd.x < -bd.s * 2) bd.x = c.W + bd.s * 2;
+      }
       for (var i = 0; i < items.length; i++) {
         var p = items[i];
         p.y += p.vy * dt;
@@ -4045,6 +4292,712 @@
     loop(step, draw);
     var rt;
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { c.resize(); draw(); }, 150); });
+  }
+
+  /* ── Tipp-Easter-Eggs: Weihnachten, Valentinstag, Halloween, Winter, Ostern & Default ──
+   * Eigene, leichte Overlay-Canvas (pointer-events:none), wird erst beim ersten Tipp erzeugt
+   * und die Animation läuft nur, solange Effekte aktiv sind → im Leerlauf ~0 % CPU.
+   * Gleiche Schutzregeln wie onKarnevalTap / onTapFirework. */
+  function setupSeasonTapEggs(theme) {
+    var TAP_THEMES = ['christmas', 'valentine', 'halloween', 'winter', 'easter', 'default'];
+    if (reduceMotion || TAP_THEMES.indexOf(theme) < 0) return;
+    if (window.__inaTapEggs) return;
+    window.__inaTapEggs = true;
+
+    var GUARD = 'a, button, input, textarea, select, label, summary, [role="button"], [role="link"], [onclick], .link-card, .btn, .social-link, .social-links, .lang-switch, .language-switch';
+    var canvas = null, ctx = null, W = 0, H = 0, dpr = 1, mobile = true;
+    var items = [];          // aktive Effekt-Objekte
+    var raf = 0, last = 0;
+    var MAX_ITEMS = 220;
+
+    function resize() {
+      if (!canvas) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      mobile = Math.min(W, H) < 600;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function ensureCanvas() {
+      if (canvas) return true;
+      canvas = document.createElement('canvas');
+      canvas.className = 'seasonal-tap-layer';
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;';
+      ctx = canvas.getContext && canvas.getContext('2d');
+      if (!ctx) { canvas = null; return false; }
+      (document.body || document.documentElement).appendChild(canvas);
+      resize();
+      return true;
+    }
+
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+    function easeOut(u) { return 1 - Math.pow(1 - u, 3); }
+    function push(o) { if (items.length >= MAX_ITEMS) items.shift(); items.push(o); }
+
+    /* ── Formen ── */
+    function star4Path(r, inner) {
+      ctx.beginPath();
+      for (var i = 0; i < 8; i++) {
+        var a = (Math.PI / 4) * i - Math.PI / 2;
+        var rr = i % 2 ? r * (inner || 0.24) : r;
+        if (i) ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); else ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+      }
+      ctx.closePath();
+    }
+    // Weihnachts-Tap: gestochen scharfe, geometrische 6-armige Eiskristall-Schneeflocke
+    // (dünne gerade Linien, 60°-V-Eisnadeln, kantige Spitzen – keine runden Blüten/Blobs)
+    function flake6(r, col, lw) {
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+      var barb = Math.PI / 3; // 60°
+      ctx.beginPath();
+      for (var i = 0; i < 6; i++) {
+        ctx.save();
+        ctx.rotate((Math.PI / 3) * i);
+        // Hauptachse
+        ctx.moveTo(0, 0); ctx.lineTo(0, -r);
+        // zwei Paare 60°-Eisnadeln (V-förmig nach außen)
+        var b1 = r * 0.40, l1 = r * 0.36;
+        ctx.moveTo(0, -b1); ctx.lineTo(Math.sin(barb) * l1, -b1 - Math.cos(barb) * l1);
+        ctx.moveTo(0, -b1); ctx.lineTo(-Math.sin(barb) * l1, -b1 - Math.cos(barb) * l1);
+        var b2 = r * 0.70, l2 = r * 0.24;
+        ctx.moveTo(0, -b2); ctx.lineTo(Math.sin(barb) * l2, -b2 - Math.cos(barb) * l2);
+        ctx.moveTo(0, -b2); ctx.lineTo(-Math.sin(barb) * l2, -b2 - Math.cos(barb) * l2);
+        ctx.restore();
+      }
+      // kleines kantiges Hexagon in der Mitte
+      var h = r * 0.17;
+      for (var k = 0; k <= 6; k++) {
+        var a = (Math.PI / 3) * k - Math.PI / 2;
+        if (k) ctx.lineTo(Math.cos(a) * h, Math.sin(a) * h); else ctx.moveTo(Math.cos(a) * h, Math.sin(a) * h);
+      }
+      ctx.stroke();
+    }
+    function heartPath(s) {
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.95);
+      ctx.bezierCurveTo(-s * 1.25, s * 0.05, -s * 0.72, -s * 1.0, 0, -s * 0.38);
+      ctx.bezierCurveTo(s * 0.72, -s * 1.0, s * 1.25, s * 0.05, 0, s * 0.95);
+      ctx.closePath();
+    }
+    // Gleicher Farbton mit Alpha 0, damit der Glow nicht ins Schwarze ausläuft (kein dunkler Hof).
+    var fadeCache = {};
+    function fadeToTransparent(col) {
+      if (fadeCache[col]) return fadeCache[col];
+      var out = 'rgba(255,255,255,0)';
+      var m = /^#([0-9a-f]{6})$/i.exec(col);
+      if (m) {
+        var n = parseInt(m[1], 16);
+        out = 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',0)';
+      } else {
+        m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(col);
+        if (m) out = 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',0)';
+      }
+      fadeCache[col] = out;
+      return out;
+    }
+    function glowDot(x, y, r, col, a) {
+      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, col); g.addColorStop(1, fadeToTransparent(col));
+      ctx.globalAlpha = a; ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    var BAT_PATH = null;
+    function batPath() {
+      if (!BAT_PATH && window.Path2D) BAT_PATH = new Path2D('M0,-2.2 C-1.2,-3.4 -2.2,-3.2 -2.6,-4.4 C-3.2,-2.6 -4.2,-3.4 -5.2,-3.2 C-8,-3.6 -11.5,-2.2 -14,-0.2 C-11.6,0.2 -10.4,1.2 -9.6,2.8 C-8.4,1.2 -7.2,1.4 -6,2.6 C-5.2,1.2 -4,1.4 -3,2.8 C-2.2,1.6 -1.2,2.4 0,4.2 C1.2,2.4 2.2,1.6 3,2.8 C4,1.4 5.2,1.2 6,2.6 C7.2,1.4 8.4,1.2 9.6,2.8 C10.4,1.2 11.6,0.2 14,-0.2 C11.5,-2.2 8,-3.6 5.2,-3.2 C4.2,-3.4 3.2,-2.6 2.6,-4.4 C2.2,-3.2 1.2,-3.4 0,-2.2 Z');
+      return BAT_PATH;
+    }
+
+    function drawAngel(s, flap, alpha, dir, wink) { paintChristmasAngel(ctx, s, flap, alpha, dir, wink); }
+
+    /* ── 1. Weihnachten: goldener Sternenstaub ── */
+    function spawnChristmas(x, y) {
+      if (Math.random() >= 0.5) { spawnAngel(x, y); return; }
+      var golds = ['#FFE58F', '#FFD166', '#FFF8DC'];
+      push({ k: 'flash', x: x, y: y, age: 0, life: 0.45, r: mobile ? 34 : 46, col: 'rgba(255,226,150,.75)' });
+      var ns = mobile ? 7 : 9;
+      for (var i = 0; i < ns; i++) {
+        var a = (Math.PI * 2 * i) / ns + rnd(-0.3, 0.3);
+        var sp = rnd(55, 120);
+        push({ k: 'star', x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 20,
+          r: rnd(4.5, 8.5), rot: rnd(0, 6.28), vr: rnd(-2.5, 2.5), col: i % 5 === 4 ? '#FF8FA3' : pick(golds),
+          age: 0, life: rnd(1.3, 1.9), tw: rnd(0, 6.28), rise: rnd(18, 34) });
+      }
+      var nf = mobile ? 5 : 7;
+      for (var f = 0; f < nf; f++) {
+        var fa = -Math.PI / 2 + rnd(-1.3, 1.3);
+        var fs = rnd(40, 95);
+        push({ k: 'flake', x: x, y: y, vx: Math.cos(fa) * fs, vy: Math.sin(fa) * fs,
+          r: rnd(7, 10.5), rot: rnd(0, 6.28), vr: rnd(-1.2, 1.2), col: f % 3 === 2 ? '#FFE7A0' : '#FFFFFF',
+          age: 0, life: rnd(1.6, 2.3), rise: rnd(14, 26), sway: rnd(4, 9), ph: rnd(0, 6.28) });
+      }
+      for (var d = 0; d < (mobile ? 12 : 16); d++) {
+        var da = rnd(0, 6.283), ds = rnd(30, 130);
+        push({ k: 'dust', x: x, y: y, vx: Math.cos(da) * ds, vy: Math.sin(da) * ds - 10,
+          r: rnd(0.9, 2.0), col: d % 6 === 5 ? '#FF8FA3' : pick(golds), age: 0, life: rnd(0.9, 1.6), rise: rnd(16, 30), tw: rnd(0, 6.28) });
+      }
+    }
+
+    /* ── 1b. Weihnachten B: Engelchen steigt auf + gold-weisser Sternenstaub ── */
+    function spawnAngel(x, y) {
+      var golds = ['#FFE58F', '#FFD166', '#FFF8DC'];
+      push({ k: 'flash', x: x, y: y, age: 0, life: 0.45, r: mobile ? 38 : 50, col: 'rgba(255,230,160,.7)' });
+      var n = mobile ? 16 : 22;
+      for (var i = 0; i < n; i++) {
+        var a = (Math.PI * 2 * i) / n + rnd(-0.15, 0.15);
+        var sp = rnd(40, 120);
+        push({ k: 'puff', x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 10,
+          r: rnd(1.1, 2.4), col: i % 4 === 3 ? '#FFFFFF' : golds[i % 3], age: 0, life: rnd(0.7, 1.2), tw: rnd(0, 6.28) });
+      }
+      push({ k: 'angel', x: x, y: y + 4, s: mobile ? 27 : 31, age: 0, life: 2.8, ph: rnd(0, 6.28), dir: Math.random() < 0.5 ? -1 : 1, emit: 0 });
+    }
+
+    /* ── 2. Valentinstag: Herz-Fontäne ── */
+    function spawnValentine(x, y) {
+      var hc = ['#FF6B9D', '#FF9EBB', '#FF477E', '#FFD1E0'];
+      push({ k: 'flash', x: x, y: y, age: 0, life: 0.4, r: mobile ? 30 : 42, col: 'rgba(255,150,190,.6)' });
+      var nh = mobile ? 9 : 12;
+      for (var i = 0; i < nh; i++) {
+        push({ k: 'heart', x: x + rnd(-6, 6), y: y + rnd(-4, 4),
+          vx: rnd(-46, 46), vy: -rnd(70, 150),
+          s: rnd(6.5, 11), rot: rnd(-0.4, 0.4), vr: rnd(-1.2, 1.2), col: pick(hc),
+          age: 0, life: rnd(1.6, 2.3), sway: rnd(6, 14), swf: rnd(3, 5), ph: rnd(0, 6.28) });
+      }
+      for (var s = 0; s < (mobile ? 12 : 16); s++) {
+        push({ k: 'spark', x: x + rnd(-4, 4), y: y + rnd(-3, 3), vx: rnd(-40, 40), vy: -rnd(50, 130),
+          r: rnd(0.9, 1.9), col: s % 2 ? '#F7D6BF' : '#FFE8D6', age: 0, life: rnd(1.0, 1.7),
+          sway: rnd(3, 8), swf: rnd(4, 7), ph: rnd(0, 6.28), tw: rnd(0, 6.28) });
+      }
+    }
+
+    /* ── 3. Halloween A: Mini-Fledermaus-Schwarm ── */
+    function spawnBats(x, y) {
+      push({ k: 'flash', x: x, y: y, age: 0, life: 0.4, r: mobile ? 32 : 44, col: 'rgba(168,110,255,.55)' });
+      var n = 5 + Math.floor(Math.random() * 3);          // 5–7
+      var base = -Math.PI / 2;
+      for (var i = 0; i < n; i++) {
+        var a = base + (i - (n - 1) / 2) * (2.3 / n) + rnd(-0.12, 0.12);
+        push({ k: 'bat', x: x, y: y, a: a, sp: rnd(70, 115), curve: rnd(-1.1, 1.1),
+          s: rnd(mobile ? 1.0 : 1.2, mobile ? 1.35 : 1.6), flap: rnd(0, 6.28), flapf: rnd(13, 18),
+          age: 0, life: rnd(1.6, 2.1), emit: 0, tilt: rnd(-0.25, 0.25) });
+      }
+    }
+    /* ── 3. Halloween B: Geist + Funken-Puff ── */
+    function spawnGhost(x, y) {
+      var pc = ['#A855F7', '#FF8C24', '#FDE047'];
+      push({ k: 'flash', x: x, y: y, age: 0, life: 0.45, r: mobile ? 40 : 54, col: 'rgba(200,120,255,.6)' });
+      var n = mobile ? 22 : 30;
+      for (var i = 0; i < n; i++) {
+        var a = (Math.PI * 2 * i) / n + rnd(-0.15, 0.15);
+        var sp = rnd(60, 150);
+        push({ k: 'puff', x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          r: rnd(1.3, 2.8), col: pc[i % 3], age: 0, life: rnd(0.7, 1.15), tw: rnd(0, 6.28) });
+      }
+      push({ k: 'ghost', x: x, y: y + 4, s: mobile ? 17 : 21, age: 0, life: 2.2, ph: rnd(0, 6.28), dir: Math.random() < 0.5 ? -1 : 1 });
+    }
+
+    /* ── 4. Winter: Eiskristall-Stern, der aufblüht und zerfällt ── */
+    function spawnWinter(x, y) {
+      push({ k: 'ice', x: x, y: y, age: 0, life: 1.55, R: mobile ? 30 : 40, rot: rnd(-0.3, 0.3), burst: false });
+    }
+    function shatterIce(o) {
+      var cols = ['#E0F7FF', '#7DD3FC', '#FFFFFF', '#BAE6FD'];
+      for (var i = 0; i < (mobile ? 26 : 34); i++) {
+        var a = rnd(0, 6.283);
+        var sp = rnd(35, 120);
+        push({ k: 'frost', x: o.x + Math.cos(a) * rnd(2, o.R * 0.6), y: o.y + Math.sin(a) * rnd(2, o.R * 0.6),
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.6 + rnd(5, 30),
+          r: rnd(1.0, 2.4), col: pick(cols), age: 0, life: rnd(0.9, 1.5), tw: rnd(0, 6.28), star: Math.random() < 0.35 });
+      }
+    }
+
+    /* ── 5. Ostern A: Kirschblüten-Blätter ── */
+    function spawnPetals(x, y) {
+      var pc = ['#FFB7D5', '#FFD6E8', '#FFF0F6'];
+      push({ k: 'flash', x: x, y: y, age: 0, life: 0.4, r: mobile ? 30 : 42, col: 'rgba(255,200,225,.55)' });
+      var n = (mobile ? 10 : 12) + Math.floor(Math.random() * 3);   // 10–14
+      for (var i = 0; i < n; i++) {
+        var a = (Math.PI * 2 * i) / n + rnd(-0.25, 0.25);
+        var sp = rnd(60, 140);
+        push({ k: 'petal', x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 15,
+          s: rnd(5, 8.5), rot: rnd(0, 6.28), vr: rnd(-3, 3), flip: rnd(0, 6.28), flipf: rnd(3, 6),
+          col: pick(pc), age: 0, life: rnd(1.8, 2.5), breeze: rnd(14, 30), ph: rnd(0, 6.28) });
+      }
+      for (var p = 0; p < 7; p++) {
+        var pa = rnd(0, 6.283), ps = rnd(30, 90);
+        push({ k: 'dust', x: x, y: y, vx: Math.cos(pa) * ps, vy: Math.sin(pa) * ps, r: rnd(0.9, 1.6),
+          col: '#FDE68A', age: 0, life: rnd(0.9, 1.5), rise: -6, tw: rnd(0, 6.28) });
+      }
+    }
+    /* ── 5. Ostern B: Pastell-Schmetterlinge ── */
+    function spawnButterflies(x, y) {
+      var bc = [['#C4B5FD', '#DDD6FE'], ['#F9A8D4', '#FBCFE8'], ['#A7F3D0', '#BAE6FD']];
+      push({ k: 'flash', x: x, y: y, age: 0, life: 0.35, r: mobile ? 26 : 36, col: 'rgba(230,220,255,.5)' });
+      var n = 2 + (Math.random() < 0.5 ? 1 : 0);       // 2–3
+      for (var i = 0; i < n; i++) {
+        var dir = i === 1 ? 1 : -1;
+        if (n === 2 && i === 1) dir = 1;
+        if (n === 3 && i === 2) dir = Math.random() < 0.5 ? -1 : 1;
+        push({ k: 'bfly', x: x + rnd(-4, 4), y: y + rnd(-3, 3), dir: dir,
+          vx: dir * rnd(38, 62), vy: -rnd(55, 85), s: rnd(mobile ? 11 : 13, mobile ? 14.5 : 17),
+          cols: bc[i % 3], flap: rnd(0, 6.28), flapf: rnd(15, 19), ph: rnd(0, 6.28),
+          age: 0, life: rnd(2.0, 2.5), emit: 0 });
+      }
+    }
+
+    /* ── Default A: Signature-Sternenfunken ── */
+    function spawnDefaultStars(x, y) {
+      var cols = ['#FF6BB5', '#FF92C2', '#38E8FF', '#67F3FF', '#FFFFFF'];
+      push({ k: 'flash', x: x, y: y, age: 0, life: 0.35, r: mobile ? 24 : 34, col: 'rgba(255,170,220,.45)' });
+      var n = 6 + Math.floor(Math.random() * 4);       // 6–9
+      for (var i = 0; i < n; i++) {
+        var a = -Math.PI / 2 + rnd(-1.5, 1.5);
+        var sp = rnd(30, 80);
+        push({ k: 'star', x: x + rnd(-5, 5), y: y + rnd(-4, 4), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          r: rnd(5.5, 9.5), rot: rnd(0, 6.28), vr: rnd(-1.8, 1.8), col: cols[i % cols.length],
+          age: 0, life: rnd(1.0, 1.5), tw: rnd(0, 6.28), rise: rnd(14, 26) });
+      }
+      for (var d = 0; d < 8; d++) {
+        var da = rnd(0, 6.283), ds = rnd(20, 70);
+        push({ k: 'dust', x: x, y: y, vx: Math.cos(da) * ds, vy: Math.sin(da) * ds, r: rnd(0.8, 1.6),
+          col: cols[(d + 2) % cols.length], age: 0, life: rnd(0.7, 1.2), rise: rnd(12, 22), tw: rnd(0, 6.28) });
+      }
+    }
+    /* ── Default B: Soft Neon-Ripple ── */
+    function spawnRipple(x, y) {
+      push({ k: 'ripple', x: x, y: y, age: 0, life: 1.15, R: mobile ? 62 : 84 });
+      var cols = ['#FF6BB5', '#38E8FF', '#FFFFFF', '#FF92C2'];
+      var n = 3 + (Math.random() < 0.5 ? 1 : 0);
+      for (var i = 0; i < n; i++) {
+        var a = rnd(0, 6.283);
+        push({ k: 'dust', x: x, y: y, vx: Math.cos(a) * rnd(30, 55), vy: Math.sin(a) * rnd(30, 55) - 8,
+          r: rnd(1.0, 1.8), col: cols[i % 4], age: 0, life: rnd(0.7, 1.0), rise: 6, tw: rnd(0, 6.28), delay: 0.12 });
+      }
+    }
+
+    function spawn(x, y) {
+      if (theme === 'christmas') spawnChristmas(x, y);
+      else if (theme === 'valentine') spawnValentine(x, y);
+      else if (theme === 'halloween') { if (Math.random() < 0.5) spawnBats(x, y); else spawnGhost(x, y); }
+      else if (theme === 'winter') spawnWinter(x, y);
+      else if (theme === 'easter') { if (Math.random() < 0.5) spawnPetals(x, y); else spawnButterflies(x, y); }
+      else if (theme === 'default') { if (Math.random() < 0.5) spawnDefaultStars(x, y); else spawnRipple(x, y); }
+    }
+
+    /* ── Physik ── */
+    function step(dt) {
+      for (var i = items.length - 1; i >= 0; i--) {
+        var o = items[i];
+        o.age += dt;
+        if (o.age >= o.life) {
+          if (o.k === 'ice' && !o.burst) { o.burst = true; shatterIce(o); }
+          items.splice(i, 1);
+          continue;
+        }
+        var drag = Math.exp(-dt * 2.6);
+        switch (o.k) {
+          case 'star': case 'dust': case 'flake':
+            o.x += o.vx * dt; o.y += o.vy * dt;
+            o.vx *= drag; o.vy = o.vy * drag - (o.rise || 0) * dt;
+            if (o.k === 'flake') { o.x += Math.sin(o.age * 3 + o.ph) * o.sway * dt; o.rot += o.vr * dt; }
+            if (o.k === 'star') o.rot += o.vr * dt;
+            break;
+          case 'heart': case 'spark':
+            o.x += (o.vx + Math.cos(o.age * o.swf + o.ph) * o.sway) * dt;
+            o.y += o.vy * dt;
+            o.vx *= Math.exp(-dt * 1.6); o.vy = o.vy * Math.exp(-dt * 1.3) - 14 * dt;
+            if (o.k === 'heart') o.rot += o.vr * dt;
+            break;
+          case 'puff':
+            o.x += o.vx * dt; o.y += o.vy * dt;
+            o.vx *= Math.exp(-dt * 3.2); o.vy = o.vy * Math.exp(-dt * 3.2) - 10 * dt;
+            break;
+          case 'bat': {
+            var t = o.age;
+            var ang = o.a + o.curve * t * 0.9;
+            var v = o.sp * (1 - 0.35 * Math.min(1, t / o.life));
+            o.x += Math.cos(ang) * v * dt;
+            o.y += Math.sin(ang) * v * dt - 14 * dt;
+            o.heading = ang;
+            o.flap += o.flapf * dt;
+            o.emit -= dt;
+            if (o.emit <= 0 && t < o.life * 0.7) {
+              o.emit = 0.07;
+              push({ k: 'mote', x: o.x + rnd(-2, 2), y: o.y + rnd(1, 4), vx: rnd(-4, 4), vy: rnd(4, 12), r: rnd(0.7, 1.4), age: 0, life: rnd(0.45, 0.7) });
+            }
+            break;
+          }
+          case 'mote':
+            o.x += o.vx * dt; o.y += o.vy * dt;
+            break;
+          case 'angel':
+            o.y -= 36 * dt;
+            o.x += Math.sin(o.age * 2.6 + o.ph) * 12 * dt * o.dir;
+            o.emit -= dt;
+            if (o.emit <= 0 && o.age < o.life * 0.75) {
+              o.emit = 0.08;
+              push({ k: 'dust', x: o.x + rnd(-5, 5), y: o.y + o.s * 1.1, vx: rnd(-6, 6), vy: rnd(6, 16), r: rnd(0.8, 1.7),
+                col: Math.random() < 0.5 ? '#FFE58F' : '#FFF8DC', age: 0, life: rnd(0.5, 0.9), rise: -4, tw: rnd(0, 6.28) });
+            }
+            break;
+          case 'ghost':
+            o.y -= 34 * dt;
+            o.x += Math.sin(o.age * 3.2 + o.ph) * 10 * dt * o.dir;
+            break;
+          case 'ice':
+            if (!o.burst && o.age >= 0.62) { o.burst = true; shatterIce(o); }
+            break;
+          case 'frost':
+            o.x += o.vx * dt; o.y += o.vy * dt;
+            o.vx *= Math.exp(-dt * 1.8); o.vy = o.vy * Math.exp(-dt * 1.8) + 26 * dt;
+            break;
+          case 'petal':
+            o.x += (o.vx + o.breeze + Math.sin(o.age * 3.4 + o.ph) * 16) * dt;
+            o.y += (o.vy + 22) * dt;
+            o.vx *= Math.exp(-dt * 1.9); o.vy *= Math.exp(-dt * 1.9);
+            o.rot += o.vr * dt; o.flip += o.flipf * dt;
+            break;
+          case 'bfly':
+            o.x += (o.vx + Math.sin(o.age * 4.2 + o.ph) * 22 * o.dir) * dt;
+            o.y += (o.vy + Math.cos(o.age * 5 + o.ph) * 10) * dt;
+            o.vy *= Math.exp(-dt * 0.5);
+            o.flap += o.flapf * dt;
+            o.emit -= dt;
+            if (o.emit <= 0 && o.age < o.life * 0.7) {
+              o.emit = 0.09;
+              push({ k: 'mote', x: o.x + rnd(-2, 2), y: o.y + rnd(2, 5), vx: rnd(-3, 3), vy: rnd(3, 9), r: rnd(0.6, 1.2), age: 0, life: rnd(0.4, 0.65), col: '#FFF7D6' });
+            }
+            break;
+        }
+      }
+    }
+
+    function fade(o, inFrac, outStart) {
+      var u = o.age / o.life;
+      var a = 1;
+      if (inFrac && u < inFrac) a = u / inFrac;
+      if (u > outStart) a *= 1 - (u - outStart) / (1 - outStart);
+      return Math.max(0, Math.min(1, a));
+    }
+
+    /* ── Zeichnen ── */
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < items.length; i++) {
+        var o = items[i], u = o.age / o.life, a;
+        ctx.save();
+        switch (o.k) {
+          case 'flash': {
+            a = (1 - u) * (1 - u);
+            glowDot(o.x, o.y, o.r * (0.6 + 0.6 * easeOut(u)), o.col, a);
+            break;
+          }
+          case 'star': {
+            a = fade(o, 0.08, 0.55) * (0.7 + 0.3 * Math.sin(o.age * 14 + o.tw));
+            var sc = u < 0.12 ? 0.4 + 0.6 * (u / 0.12) : 1 - 0.35 * Math.max(0, (u - 0.55) / 0.45);
+            ctx.translate(o.x, o.y); ctx.rotate(o.rot);
+            glowDot(0, 0, o.r * 2.2, o.col, a * 0.45);
+            ctx.globalAlpha = a; ctx.fillStyle = o.col;
+            star4Path(o.r * sc, 0.22); ctx.fill();
+            ctx.globalAlpha = a * 0.9; ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(0, 0, o.r * 0.16 * sc, 0, Math.PI * 2); ctx.fill();
+            break;
+          }
+          case 'dust': {
+            if (o.delay && o.age < o.delay) break;
+            a = fade(o, 0.1, 0.5) * (0.65 + 0.35 * Math.sin(o.age * 16 + o.tw));
+            glowDot(o.x, o.y, o.r * 3, o.col, a * 0.5);
+            ctx.globalAlpha = a; ctx.fillStyle = o.col;
+            ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+            break;
+          }
+          case 'flake': {
+            a = fade(o, 0.1, 0.6);
+            ctx.translate(o.x, o.y); ctx.rotate(o.rot);
+            ctx.shadowBlur = 0;
+            ctx.globalAlpha = a;
+            flake6(o.r, o.col, Math.max(0.9, o.r * 0.085));
+            break;
+          }
+          case 'heart': {
+            a = fade(o, 0.08, 0.6);
+            var hs = u < 0.1 ? 0.5 + 0.5 * (u / 0.1) : 1;
+            ctx.translate(o.x, o.y); ctx.rotate(o.rot + Math.sin(o.age * o.swf + o.ph) * 0.18);
+            glowDot(0, 0, o.s * 2.4, o.col, a * 0.35);
+            ctx.globalAlpha = a; ctx.fillStyle = o.col;
+            heartPath(o.s * hs); ctx.fill();
+            ctx.globalAlpha = a * 0.7; ctx.strokeStyle = '#FFF0F6'; ctx.lineWidth = 0.8; ctx.stroke();
+            ctx.globalAlpha = a * 0.55; ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.ellipse(-o.s * 0.38 * hs, -o.s * 0.32 * hs, o.s * 0.2 * hs, o.s * 0.12 * hs, -0.6, 0, Math.PI * 2); ctx.fill();
+            break;
+          }
+          case 'spark': {
+            a = fade(o, 0.08, 0.5) * (0.6 + 0.4 * Math.sin(o.age * 18 + o.tw));
+            glowDot(o.x, o.y, o.r * 3.2, o.col, a * 0.55);
+            ctx.globalAlpha = a; ctx.fillStyle = '#FFF6EC';
+            ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+            break;
+          }
+          case 'puff': {
+            a = fade(o, 0.05, 0.45) * (0.7 + 0.3 * Math.sin(o.age * 20 + o.tw));
+            glowDot(o.x, o.y, o.r * 3, o.col, a * 0.6);
+            ctx.globalAlpha = a; ctx.fillStyle = o.col;
+            ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+            break;
+          }
+          case 'mote': {
+            a = (1 - u) * 0.7;
+            ctx.globalAlpha = a; ctx.fillStyle = o.col || '#C4A0FF';
+            ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+            break;
+          }
+          case 'bat': {
+            a = fade(o, 0.1, 0.7);
+            var bp = batPath();
+            var flapY = 0.45 + 0.55 * Math.abs(Math.cos(o.flap));
+            ctx.translate(o.x, o.y);
+            ctx.rotate(Math.max(-0.5, Math.min(0.5, (o.heading || -1.57) + Math.PI / 2)) * 0.6 + o.tilt);
+            ctx.scale(o.s * (0.75 + 0.25 * flapY), o.s * flapY);
+            ctx.globalAlpha = a;
+            if (bp) {
+              ctx.shadowColor = 'rgba(190,140,255,.8)'; ctx.shadowBlur = 6;
+              ctx.fillStyle = '#3a1763'; ctx.fill(bp);
+              ctx.shadowBlur = 0;
+              ctx.strokeStyle = 'rgba(230,208,255,.95)'; ctx.lineWidth = 0.8; ctx.stroke(bp);
+              ctx.fillStyle = '#ffe6bd';
+              ctx.beginPath(); ctx.arc(-0.9, -1.6, 0.5, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.arc(0.9, -1.6, 0.5, 0, Math.PI * 2); ctx.fill();
+            }
+            break;
+          }
+          case 'angel': {
+            a = fade(o, 0.12, 0.66);
+            var asc = u < 0.15 ? 0.6 + 0.4 * easeOut(u / 0.15) : 1;
+            ctx.translate(o.x, o.y);
+            var tw0 = 0.85, twd = 0.38;          // ein suesses Zwinkern mitten im Aufschweben
+            var twk = (o.age > tw0 && o.age < tw0 + twd) ? Math.sin(Math.PI * (o.age - tw0) / twd) : 0;
+            drawAngel(o.s * asc, o.age * 9 + o.ph, a, o.dir, twk);
+            break;
+          }
+          case 'ghost': {
+            a = fade(o, 0.12, 0.68) * 0.9;
+            var s = o.s * (u < 0.15 ? 0.6 + 0.4 * easeOut(u / 0.15) : 1);
+            var bob = Math.sin(o.age * 5 + o.ph) * 2.2;
+            ctx.translate(o.x, o.y + bob);
+            glowDot(0, 0, s * 1.9, 'rgba(190,140,255,.55)', a * 0.8);
+            ctx.globalAlpha = a;
+            var gg = ctx.createLinearGradient(0, -s, 0, s);
+            gg.addColorStop(0, 'rgba(255,255,255,.96)');
+            gg.addColorStop(0.7, 'rgba(236,226,255,.88)');
+            gg.addColorStop(1, 'rgba(216,190,255,.7)');
+            ctx.fillStyle = gg;
+            var wv = Math.sin(o.age * 7 + o.ph) * s * 0.08;
+            ctx.beginPath();
+            ctx.moveTo(-s * 0.72, s * 0.2);
+            ctx.bezierCurveTo(-s * 0.78, -s * 0.95, s * 0.78, -s * 0.95, s * 0.72, s * 0.2);
+            ctx.lineTo(s * 0.72, s * 0.62);
+            ctx.quadraticCurveTo(s * 0.48, s * 0.98 + wv, s * 0.24, s * 0.62);
+            ctx.quadraticCurveTo(0, s * 0.98 - wv, -s * 0.24, s * 0.62);
+            ctx.quadraticCurveTo(-s * 0.48, s * 0.98 + wv, -s * 0.72, s * 0.62);
+            ctx.closePath();
+            ctx.fill();
+            // Ärmchen
+            ctx.beginPath(); ctx.ellipse(-s * 0.78, s * 0.12, s * 0.2, s * 0.12, -0.5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(s * 0.78, s * 0.12, s * 0.2, s * 0.12, 0.5, 0, Math.PI * 2); ctx.fill();
+            // Augen (frech zur Seite blickend)
+            var look = s * 0.06 * o.dir;
+            ctx.fillStyle = '#2e1065';
+            ctx.beginPath(); ctx.ellipse(-s * 0.25 + look, -s * 0.14, s * 0.11, s * 0.16, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(s * 0.25 + look, -s * 0.14, s * 0.11, s * 0.16, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(-s * 0.22 + look, -s * 0.19, s * 0.045, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(s * 0.28 + look, -s * 0.19, s * 0.045, 0, Math.PI * 2); ctx.fill();
+            // schiefes Grinsen
+            ctx.strokeStyle = '#5b21b6'; ctx.lineWidth = Math.max(1, s * 0.06); ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(-s * 0.14, s * 0.12); ctx.quadraticCurveTo(s * 0.04, s * 0.26, s * 0.2, s * 0.08); ctx.stroke();
+            // Bäckchen
+            ctx.fillStyle = 'rgba(255,140,190,.5)';
+            ctx.beginPath(); ctx.ellipse(-s * 0.44, s * 0.04, s * 0.1, s * 0.06, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(s * 0.44, s * 0.04, s * 0.1, s * 0.06, 0, 0, Math.PI * 2); ctx.fill();
+            break;
+          }
+          case 'ice': {
+            var bloom = Math.min(1, o.age / 0.34);
+            var bs = 0.15 + 0.85 * easeOut(bloom) + 0.06 * Math.sin(Math.min(1, bloom) * Math.PI);
+            var fadeOut = o.burst ? Math.max(0, 1 - (o.age - 0.62) / 0.45) : 1;
+            var R = o.R * bs;
+            ctx.translate(o.x, o.y); ctx.rotate(o.rot);
+            glowDot(0, 0, R * 1.5, 'rgba(150,220,255,.55)', fadeOut * 0.8 * bloom);
+            ctx.globalAlpha = fadeOut;
+            ctx.lineCap = 'round';
+            for (var b = 0; b < 6; b++) {
+              ctx.save();
+              ctx.rotate(b * Math.PI / 3);
+              ctx.shadowColor = 'rgba(125,211,252,.95)'; ctx.shadowBlur = 7;
+              ctx.strokeStyle = '#E0F7FF'; ctx.lineWidth = 1.8;
+              ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -R); ctx.stroke();
+              ctx.strokeStyle = '#BAE6FD'; ctx.lineWidth = 1.3;
+              ctx.beginPath();
+              ctx.moveTo(0, -R * 0.42); ctx.lineTo(R * 0.24, -R * 0.62);
+              ctx.moveTo(0, -R * 0.42); ctx.lineTo(-R * 0.24, -R * 0.62);
+              ctx.moveTo(0, -R * 0.68); ctx.lineTo(R * 0.2, -R * 0.86);
+              ctx.moveTo(0, -R * 0.68); ctx.lineTo(-R * 0.2, -R * 0.86);
+              ctx.stroke();
+              // kleine Raute an der Spitze
+              ctx.fillStyle = '#FFFFFF';
+              ctx.beginPath(); ctx.moveTo(0, -R * 1.08); ctx.lineTo(R * 0.07, -R); ctx.lineTo(0, -R * 0.92); ctx.lineTo(-R * 0.07, -R); ctx.closePath(); ctx.fill();
+              ctx.restore();
+            }
+            // inneres Sechseck
+            ctx.shadowColor = 'rgba(186,230,253,.9)'; ctx.shadowBlur = 5;
+            ctx.strokeStyle = '#7DD3FC'; ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            for (var h = 0; h < 6; h++) {
+              var ha = h * Math.PI / 3 - Math.PI / 2;
+              if (h) ctx.lineTo(Math.cos(ha) * R * 0.26, Math.sin(ha) * R * 0.26); else ctx.moveTo(Math.cos(ha) * R * 0.26, Math.sin(ha) * R * 0.26);
+            }
+            ctx.closePath(); ctx.stroke();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(0, 0, 1.8, 0, Math.PI * 2); ctx.fill();
+            break;
+          }
+          case 'frost': {
+            a = fade(o, 0.05, 0.5) * (0.6 + 0.4 * Math.sin(o.age * 18 + o.tw));
+            glowDot(o.x, o.y, o.r * 3, o.col, a * 0.5);
+            ctx.globalAlpha = a; ctx.fillStyle = o.col;
+            if (o.star) { ctx.translate(o.x, o.y); star4Path(o.r * 2.2, 0.3); ctx.fill(); }
+            else { ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill(); }
+            break;
+          }
+          case 'petal': {
+            a = fade(o, 0.08, 0.65);
+            var fl = Math.cos(o.flip);
+            ctx.translate(o.x, o.y); ctx.rotate(o.rot); ctx.scale(Math.max(0.25, Math.abs(fl)) * (fl < 0 ? -1 : 1), 1);
+            var s2 = o.s;
+            ctx.globalAlpha = a;
+            ctx.fillStyle = o.col;
+            ctx.beginPath();
+            ctx.moveTo(0, s2);
+            ctx.bezierCurveTo(-s2 * 1.0, s2 * 0.35, -s2 * 0.85, -s2 * 0.65, -s2 * 0.22, -s2 * 0.8);
+            ctx.quadraticCurveTo(0, -s2 * 0.5, s2 * 0.22, -s2 * 0.8);
+            ctx.bezierCurveTo(s2 * 0.85, -s2 * 0.65, s2, s2 * 0.35, 0, s2);
+            ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = 'rgba(236,120,170,.45)'; ctx.lineWidth = 0.6; ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 0.6;
+            ctx.beginPath(); ctx.moveTo(0, s2 * 0.8); ctx.lineTo(0, -s2 * 0.4); ctx.stroke();
+            break;
+          }
+          case 'bfly': {
+            a = fade(o, 0.1, 0.72);
+            var s3 = o.s;
+            var open = 0.3 + 0.7 * Math.abs(Math.cos(o.flap));
+            ctx.translate(o.x, o.y);
+            ctx.rotate(o.dir * 0.18 + Math.sin(o.age * 4.2 + o.ph) * 0.12);
+            ctx.globalAlpha = a;
+            for (var side = -1; side <= 1; side += 2) {
+              ctx.save();
+              ctx.scale(side * open, 1);
+              ctx.fillStyle = o.cols[0];
+              ctx.beginPath();
+              ctx.moveTo(0, -s3 * 0.05);
+              ctx.bezierCurveTo(s3 * 0.25, -s3 * 1.05, s3 * 1.25, -s3 * 0.95, s3 * 1.0, -s3 * 0.2);
+              ctx.bezierCurveTo(s3 * 0.85, s3 * 0.12, s3 * 0.3, s3 * 0.08, 0, -s3 * 0.05);
+              ctx.closePath(); ctx.fill();
+              ctx.fillStyle = o.cols[1];
+              ctx.beginPath();
+              ctx.moveTo(0, s3 * 0.02);
+              ctx.bezierCurveTo(s3 * 0.95, s3 * 0.0, s3 * 0.95, s3 * 0.85, s3 * 0.3, s3 * 0.78);
+              ctx.bezierCurveTo(s3 * 0.08, s3 * 0.62, 0, s3 * 0.35, 0, s3 * 0.02);
+              ctx.closePath(); ctx.fill();
+              ctx.fillStyle = 'rgba(255,255,255,.55)';
+              ctx.beginPath(); ctx.arc(s3 * 0.62, -s3 * 0.45, s3 * 0.14, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            }
+            ctx.fillStyle = '#6b4a6e';
+            ctx.beginPath(); ctx.ellipse(0, s3 * 0.02, s3 * 0.09, s3 * 0.46, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#6b4a6e'; ctx.lineWidth = 0.7; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(0, -s3 * 0.38); ctx.quadraticCurveTo(-s3 * 0.2, -s3 * 0.7, -s3 * 0.34, -s3 * 0.78);
+            ctx.moveTo(0, -s3 * 0.38); ctx.quadraticCurveTo(s3 * 0.2, -s3 * 0.7, s3 * 0.34, -s3 * 0.78); ctx.stroke();
+            break;
+          }
+          case 'ripple': {
+            var e1 = easeOut(u);
+            var rr = 4 + o.R * e1;
+            a = (1 - u) * (1 - u * 0.3);
+            ctx.lineCap = 'round';
+            // äußerer Pink-Ring
+            ctx.globalAlpha = Math.min(1, a * 1.15);
+            ctx.shadowColor = 'rgba(255,107,181,.95)'; ctx.shadowBlur = 10;
+            ctx.strokeStyle = '#FF6BB5'; ctx.lineWidth = 2.4 * (1 - u * 0.55);
+            ctx.beginPath(); ctx.arc(o.x, o.y, rr, 0, Math.PI * 2); ctx.stroke();
+            // innerer Cyan-Ring
+            var u2 = Math.max(0, (o.age - 0.1) / (o.life - 0.1));
+            var rr2 = 3 + o.R * 0.68 * easeOut(u2);
+            ctx.globalAlpha = a * 0.85 * (o.age > 0.1 ? 1 : 0);
+            ctx.shadowColor = 'rgba(103,243,255,.95)';
+            ctx.strokeStyle = '#C8FBFF'; ctx.lineWidth = 2.0 * (1 - u * 0.55);
+            ctx.beginPath(); ctx.arc(o.x, o.y, rr2, 0, Math.PI * 2); ctx.stroke();
+            ctx.shadowBlur = 0;
+            // feiner weißer Kernblitz am Anfang
+            if (u < 0.3) glowDot(o.x, o.y, 14 * (1 - u / 0.3) + 4, 'rgba(255,255,255,.8)', (1 - u / 0.3) * 0.7);
+            break;
+          }
+        }
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function frame(ts) {
+      raf = 0;
+      var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016;
+      last = ts;
+      step(dt);
+      draw();
+      if (items.length) raf = requestAnimationFrame(frame);
+      else { last = 0; if (ctx) ctx.clearRect(0, 0, W, H); }
+    }
+    function kick() {
+      if (!raf && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); }
+    }
+
+    function onTapEgg(e) {
+      if (reduceMotion) return;
+      if (e.isPrimary === false) return;
+      var tg = e.target;
+      if (tg && tg.nodeType !== 1) tg = tg.parentElement;
+      if (tg && tg.closest && tg.closest(GUARD)) return;
+      if (!ensureCanvas()) return;
+      var rect = canvas.getBoundingClientRect();
+      spawn(e.clientX - rect.left, e.clientY - rect.top);
+      kick();
+    }
+    var rt;
+    function onResize() { clearTimeout(rt); rt = setTimeout(resize, 150); }
+    function onVis() {
+      if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = 0; }
+      else if (items.length) kick();
+    }
+    function teardownTapEggs(e) {
+      if (e && e.persisted) return;
+      window.removeEventListener('pointerdown', onTapEgg);
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('pagehide', teardownTapEggs);
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0; last = 0;
+      items.length = 0;
+      if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
+      canvas = null; ctx = null;
+      window.__inaTapEggs = false;
+    }
+    window.addEventListener('pointerdown', onTapEgg, { passive: true });
+    window.addEventListener('resize', onResize);
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('pagehide', teardownTapEggs);
   }
 
   // Vorschau-Parameter (?season=…, &seasonDate=…) beim DE • EN-Wechsel mitnehmen,
