@@ -3,7 +3,8 @@
  * -----------------------------------------------------------------------------
  * - Ermittelt das aktuelle Event anhand des Datums in Europe/Berlin.
  * - Außerhalb aller Event-Zeiträume: KEIN zusätzliches DOM, kein CSS-Effekt → 100 % Inas Standard-Look.
- * - Vorschau/Test per URL: ?season=christmas | newyear | winter | valentine | easter | birthday | halloween | none
+ * - Vorschau/Test per URL: ?season=christmas | newyear | winter | valentine | easter | birthday | halloween | karneval | none
+ *   (Aliase: ?season=silvester → newyear; ?season=carnival | fasching → karneval)
  *   (optional &seasonDate=2026-12-10 um ein Datum zu simulieren)
  * - Rein dekorativ: alle Ebenen haben pointer-events:none und liegen HINTER dem Inhalt.
  * - Badge-Sprache folgt <html lang> (DE-Seite / bzw. EN-Seite /en/) → wechselt mit dem DE • EN-Umschalter.
@@ -24,7 +25,10 @@
     { id: 'winter',    label: 'Eisiger Winter',      from: [1, 3],   to: [1, 31],  enabled: true },
     { id: 'valentine', label: 'Valentinstag',        from: [2, 7],   to: [2, 15],  enabled: true },
     { id: 'easter',    label: 'Ostern / Frühling',   easterOffset: [-14, 7],        enabled: true },
-    { id: 'halloween', label: 'Halloween',           from: [10, 24], to: [10, 31], enabled: true }
+    { id: 'halloween', label: 'Halloween',           from: [10, 24], to: [10, 31], enabled: true },
+    /* Karneval / Fasching: Sessionsauftakt am 11.11. + Straßenkarneval Weiberfastnacht (Ostern − 52)
+     * bis Veilchendienstag (Ostern − 47). Valentinstag (7.–15. Feb.) steht davor und hat immer Vorrang. */
+    { id: 'karneval',  label: 'Karneval / Fasching', from: [11, 11], to: [11, 11], easterOffset: [-52, -47], enabled: true }
   ];
 
   /* Header-Badge. "short" wird auf schmalen Handys (≤ 380 px) statt "full" gezeigt. */
@@ -49,7 +53,10 @@
       en: { full: 'Happy Birthday Ina Silja!', short: "Ina Silja's B-Day!" } },
     halloween: { icon: 'moon',
       de: { full: 'Happy Halloween', short: 'Happy Halloween' },
-      en: { full: 'Happy Halloween', short: 'Happy Halloween' } }
+      en: { full: 'Happy Halloween', short: 'Happy Halloween' } },
+    karneval: { icon: 'confetti',
+      de: { full: 'Kölle Alaaf!', short: 'Alaaf!' },
+      en: { full: 'Kölle Alaaf!', short: 'Alaaf!' } }
   };
 
   var ICONS = {
@@ -84,7 +91,15 @@
       '<circle cx="12" cy="4.2" r="1.1" fill="currentColor"/><circle cx="4.8" cy="6.8" r=".95" fill="currentColor"/><circle cx="19.2" cy="6.8" r=".95" fill="currentColor"/></svg>',
     moon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
       '<path d="M15.8 3.6a8.6 8.6 0 1 0 4.6 14.3A7.2 7.2 0 0 1 15.8 3.6Z" fill="currentColor" fill-opacity=".26" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>' +
-      '<path d="M18.2 4.8c.2 1.4 1 2.2 2.4 2.4-1.4.2-2.2 1-2.4 2.4-.2-1.4-1-2.2-2.4-2.4 1.4-.2 2.2-1 2.4-2.4Z" fill="currentColor"/></svg>'
+      '<path d="M18.2 4.8c.2 1.4 1 2.2 2.4 2.4-1.4.2-2.2 1-2.4 2.4-.2-1.4-1-2.2-2.4-2.4 1.4-.2 2.2-1 2.4-2.4Z" fill="currentColor"/></svg>',
+    /* Karneval: kleine Konfetti-Kanone mit Konfetti-Funken */
+    confetti: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M3.2 20.8 8.4 9.6l6 6Z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>' +
+      '<path d="M6.6 13.6 10.4 17.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>' +
+      '<rect x="13.2" y="3.2" width="3" height="4.2" rx=".6" transform="rotate(24 14.7 5.3)" fill="currentColor"/>' +
+      '<path d="M19.2 8.2 21 10l-1.8 1.8L17.4 10Z" fill="currentColor" opacity=".9"/>' +
+      '<circle cx="12.2" cy="10.4" r="1.25" fill="currentColor" opacity=".85"/>' +
+      '<path d="M17.6 3.4c1.6.4 2.4 1.6 2.2 3.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".8"/></svg>'
   };
 
   var TZ = 'Europe/Berlin';
@@ -140,18 +155,32 @@
     return a <= b ? (v >= a && v <= b) : (v >= a || v <= b);
   }
 
+  /* Karneval: 11.11. oder Weiberfastnacht … Veilchendienstag */
+  function inKarneval(t, e) {
+    if (e.from && inRange(t, e.from, e.to)) return true;
+    return !!(e.easterOffset && inEasterWindow(t, e.easterOffset));
+  }
+
   function detect(t) {
+    var karneval = null;
+    for (var k = 0; k < EVENTS.length; k++) {
+      if (EVENTS[k].id === 'karneval' && EVENTS[k].enabled && inKarneval(t, EVENTS[k])) karneval = 'karneval';
+    }
     for (var i = 0; i < EVENTS.length; i++) {
       var e = EVENTS[i];
-      if (!e.enabled) continue;
-      if (e.from && inRange(t, e.from, e.to)) return e.id;
-      if (e.easterOffset && inEasterWindow(t, e.easterOffset)) return e.id;
+      if (!e.enabled || e.id === 'karneval') continue;
+      if (e.from && inRange(t, e.from, e.to)) {
+        /* Valentinstag (7.–15. Februar) hat IMMER Vorrang vor dem Straßenkarneval (Wunsch von Christian) */
+        if (karneval && e.id !== 'valentine') return karneval;
+        return e.id;
+      }
+      if (e.easterOffset && inEasterWindow(t, e.easterOffset)) { if (karneval) return karneval; return e.id; }
       if (e.dates && e.dates[t.y]) {
         var r = e.dates[t.y], a = r[0].split('-'), b = r[1].split('-');
-        if (inRange(t, [+a[0], +a[1]], [+b[0], +b[1]])) return e.id;
+        if (inRange(t, [+a[0], +a[1]], [+b[0], +b[1]])) { if (karneval) return karneval; return e.id; }
       }
     }
-    return null;
+    return karneval;
   }
 
   function resolve() {
@@ -159,6 +188,7 @@
     try { q = new URLSearchParams(location.search); } catch (e) { q = { get: function () { return null; } }; }
     var forced = (q.get('season') || '').toLowerCase();
     if (forced === 'silvester') forced = 'newyear'; // Alias ?season=silvester → newyear
+    if (forced === 'carnival' || forced === 'fasching') forced = 'karneval'; // Aliase → karneval
     var today = berlinToday(q.get('seasonDate'));
     if (forced) {
       if (forced === 'none' || forced === 'off' || forced === 'standard') return { id: null, today: today };
@@ -228,6 +258,13 @@
       last = pk;
     }
 
+    if (state.id === 'karneval') {
+      var ks = el('div', 'seasonal-layer seasonal-karneval-streamers');
+      ks.innerHTML = karnevalStreamers();
+      parent.insertBefore(ks, last.nextSibling);
+      last = ks;
+    }
+
     if (state.id === 'easter') {
       var es = el('div', 'seasonal-easter-scene');
       es.innerHTML = easterScene();
@@ -259,6 +296,7 @@
     else if (state.id === 'easter') startEaster(canvas);
     else if (state.id === 'birthday') startBirthday(canvas);
     else if (state.id === 'halloween') startHalloween(canvas);
+    else if (state.id === 'karneval') startKarneval(canvas);
     else startSnow(canvas);
   }
 
@@ -271,6 +309,79 @@
       '<span class="seasonal-badge-text seasonal-badge-full">' + esc(full) + '</span>' +
       '<span class="seasonal-badge-text seasonal-badge-short">' + esc(short) + '</span>' +
       '<span class="seasonal-badge-icon seasonal-badge-icon-sm">' + ICONS.sparkle + '</span>';
+  }
+
+  /* ── Karneval: glänzende, geringelte Luftschlangen in den oberen Ecken (inline SVG) ── */
+  function karnevalStreamers() {
+    function f(n) { return (Math.round(n * 10) / 10).toString(); }
+    // Punkt auf einer Spirale, deren Radius von r0 auf r1 schrumpft
+    function spiral(cx, cy, r0, r1, a0, turns, n) {
+      var pts = [];
+      for (var i = 0; i <= n; i++) {
+        var u = i / n, a = a0 + u * turns * Math.PI * 2, r = r0 + (r1 - r0) * u;
+        pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+      }
+      return pts;
+    }
+    function pathOf(pts) {
+      var d = 'M' + f(pts[0][0]) + ' ' + f(pts[0][1]);
+      for (var i = 1; i < pts.length - 1; i++) {
+        var mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+        d += ' Q' + f(pts[i][0]) + ' ' + f(pts[i][1]) + ' ' + f(mx) + ' ' + f(my);
+      }
+      var l = pts[pts.length - 1];
+      return d + ' L' + f(l[0]) + ' ' + f(l[1]);
+    }
+    // Eine Luftschlange = Band (Verlauf) + feiner Glanzstreifen + dunkle Kante für Tiefe
+    function ribbon(pts, gid, w, cls, delay) {
+      var d = pathOf(pts);
+      return '<g class="ks-ribbon ' + cls + '" style="animation-delay:' + delay + 's">' +
+        '<path d="' + d + '" fill="none" stroke="rgba(20,4,34,.45)" stroke-width="' + f(w + 1.6) + '" stroke-linecap="round" transform="translate(0.8,1.4)"/>' +
+        '<path d="' + d + '" fill="none" stroke="url(#' + gid + ')" stroke-width="' + f(w) + '" stroke-linecap="round"/>' +
+        '<path d="' + d + '" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="' + f(w * 0.26) + '" stroke-linecap="round" transform="translate(-0.6,-0.8)"/>' +
+        '</g>';
+    }
+    function grad(id, stops, horiz) {
+      var g = '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (horiz ? '1' : '0') + '" y2="' + (horiz ? '0' : '1') + '">';
+      for (var i = 0; i < stops.length; i++) g += '<stop offset="' + stops[i][0] + '" stop-color="' + stops[i][1] + '"/>';
+      return g + '</linearGradient>';
+    }
+    var defs = '<defs>' +
+      grad('ks-gold', [['0', '#fff4cf'], ['.35', '#f3cf7a'], ['.7', '#c9963a'], ['1', '#ffe9ad']], false) +
+      grad('ks-pink', [['0', '#ffd3f1'], ['.4', '#ff4fc0'], ['.75', '#c4188a'], ['1', '#ff9adf']], false) +
+      grad('ks-cyan', [['0', '#d8fbff'], ['.4', '#4fe3ff'], ['.75', '#1499c9'], ['1', '#a6f3ff']], false) +
+      grad('ks-lav',  [['0', '#f0e2ff'], ['.45', '#b98cff'], ['.8', '#7a4ad0'], ['1', '#dcc4ff']], false) +
+      '</defs>';
+
+    // LINKS: hängt unterhalb des Saison-Badges an der linken Kante (beginnt bei y ≈ 64)
+    var L = '<svg class="ks-side ks-left" viewBox="0 0 150 330" aria-hidden="true" focusable="false">' + defs + '<g transform="translate(24,0)">';
+    var l1 = [[-6, 70], [10, 96], [4, 128], [16, 150]];
+    l1 = l1.concat(spiral(30, 160, 17, 3.5, Math.PI * 0.95, 2.1, 44).slice(1));
+    L += ribbon(l1, 'ks-gold', 5.2, 'ks-sway-a', -1.2);
+    var l2 = [[-4, 128], [8, 160], [2, 196], [12, 222]];
+    l2 = l2.concat(spiral(24, 232, 14, 3, Math.PI * 1.05, 1.9, 38).slice(1));
+    L += ribbon(l2, 'ks-pink', 4.4, 'ks-sway-b', -3.4);
+    var l3 = [[-6, 196], [6, 228], [0, 262], [8, 284]];
+    l3 = l3.concat(spiral(18, 292, 11, 2.6, Math.PI * 0.9, 1.7, 32).slice(1));
+    L += ribbon(l3, 'ks-cyan', 3.6, 'ks-sway-c', -0.4);
+    L += '</g></svg>';
+
+    // RECHTS: von der oberen rechten Ecke herab, unterhalb des DE • EN-Umschalters nach innen schwingend
+    var R = '<svg class="ks-side ks-right" viewBox="0 0 170 360" aria-hidden="true" focusable="false">' + defs + '<g transform="translate(-20,0)">';
+    var r1 = [[176, 58], [160, 84], [166, 116], [150, 138]];
+    r1 = r1.concat(spiral(134, 148, 18, 3.5, Math.PI * 0.1, -2.1, 44).slice(1));
+    R += ribbon(r1, 'ks-pink', 5.2, 'ks-sway-b', -2.1);
+    var r2 = [[174, 118], [160, 150], [166, 186], [152, 210]];
+    r2 = r2.concat(spiral(140, 220, 14, 3, Math.PI * 0.0, -1.9, 38).slice(1));
+    R += ribbon(r2, 'ks-cyan', 4.4, 'ks-sway-a', -4.2);
+    var r3 = [[176, 190], [164, 222], [170, 254], [160, 276]];
+    r3 = r3.concat(spiral(150, 284, 11, 2.6, Math.PI * 0.1, -1.7, 32).slice(1));
+    R += ribbon(r3, 'ks-gold', 3.6, 'ks-sway-c', -0.9);
+    var r4 = [[120, -6], [128, 16], [118, 36], [126, 52]];
+    r4 = r4.concat(spiral(134, 62, 10, 2.4, Math.PI * 1.3, 1.6, 30).slice(1));
+    R += ribbon(r4, 'ks-lav', 3.2, 'ks-sway-a', -2.8);
+    R += '</g></svg>';
+    return L + R;
   }
 
   /* ── Halloween: sanft leuchtender Vollmond im oberen Eck ── */
@@ -953,6 +1064,29 @@
         var Pg = pol(rnd() * 360, R0 + 5 + rnd() * 20);
         out += '<circle cx="' + f(Pg[0]) + '" cy="' + f(Pg[1]) + '" r="' + f(0.5 + rnd() * 0.8) + '" fill="' + (si % 2 ? '#fff6e4' : '#e6d0ff') + '" opacity=".8"/>';
       }
+    } else if (id === 'karneval') {
+      // Karneval: kein Halo – der lebendige Funkelrand (Prisma-Rand + Glitzer) wird auf dem Seasonal-Canvas gezeichnet
+      out += '<defs>' +
+        '<linearGradient id="ad-karnrim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c9"/><stop offset=".35" stop-color="#ff6fcd"/><stop offset=".7" stop-color="#5fe6ff"/><stop offset="1" stop-color="#ffe2a0"/></linearGradient>' +
+        '</defs>';
+      out += '<circle cx="150" cy="150" r="' + (R0 + 2.4) + '" fill="none" stroke="url(#ad-karnrim)" stroke-width="1.8" opacity=".95"/>';
+      var kcols = [['#f2cf7e', '#fff6d8'], ['#ff4fc0', '#ffd0f0'], ['#4fe3ff', '#dcfbff'], ['#f0395a', '#ffc2cd'], ['#c3a0ff', '#f1e6ff']];
+      for (var kc = 0; kc < 22; kc++) {
+        var Pk = pol(kc * (360 / 22) + (rnd() - 0.5) * 9, R0 + 9 + rnd() * 14);
+        var kw = 2.6 + rnd() * 2.2, kh = kw * (1.5 + rnd() * 0.5), kr = rnd() * 180;
+        var kk = kc % 3, kcol = kcols[kc % 5];
+        var shape;
+        if (kk === 0) shape = '<rect x="' + f(-kw / 2) + '" y="' + f(-kh / 2) + '" width="' + f(kw) + '" height="' + f(kh) + '" rx=".5" fill="' + kcol[0] + '"/>';
+        else if (kk === 1) shape = '<path d="M0 ' + f(-kh * 0.6) + ' L' + f(kw * 0.62) + ' 0 L0 ' + f(kh * 0.6) + ' L' + f(-kw * 0.62) + ' 0 Z" fill="' + kcol[0] + '"/>';
+        else shape = '<circle cx="0" cy="0" r="' + f(kw * 0.62) + '" fill="' + kcol[0] + '"/>';
+        out += '<g class="seasonal-ktwinkle" style="animation-delay:' + f(-rnd() * 4) + 's;transform-origin:' + f(Pk[0]) + 'px ' + f(Pk[1]) + 'px">' +
+          '<g transform="translate(' + f(Pk[0]) + ',' + f(Pk[1]) + ') rotate(' + f(kr) + ')">' + shape +
+          '<rect x="' + f(-kw * 0.3) + '" y="' + f(-kh * 0.36) + '" width="' + f(kw * 0.2) + '" height="' + f(kh * 0.7) + '" fill="' + kcol[1] + '" opacity=".8"/></g></g>';
+      }
+      for (kc = 0; kc < 16; kc++) {
+        var Pk2 = pol(rnd() * 360, R0 + 6 + rnd() * 22);
+        out += '<circle cx="' + f(Pk2[0]) + '" cy="' + f(Pk2[1]) + '" r="' + f(0.6 + rnd() * 0.8) + '" fill="' + (kc % 2 ? '#ffffff' : '#ffe9b8') + '" opacity=".85"/>';
+      }
     } else if (id === 'halloween-neon') {
       // Ringlos: nur ein dezenter gespenstischer Neongrün-/Violett-Randschimmer
       out += '<defs><radialGradient id="ad-haunt"><stop offset=".76" stop-color="#39ff14" stop-opacity="0"/><stop offset=".84" stop-color="#39ff14" stop-opacity=".26"/><stop offset=".92" stop-color="#a060ff" stop-opacity=".18"/><stop offset="1" stop-color="#a060ff" stop-opacity="0"/></radialGradient></defs>';
@@ -987,7 +1121,7 @@
           '<svg viewBox="0 0 24 24"><path d="' + starPath(12, 12, 11, 4) + '"/></svg></span>';
       }
       var extra = state.id === 'christmas' ? avatarWreath() : '';
-      if (['winter', 'valentine', 'easter', 'birthday'].indexOf(state.id) >= 0) { extra = avatarDecor(state.id); glints = ''; }
+      if (['winter', 'valentine', 'easter', 'birthday', 'karneval'].indexOf(state.id) >= 0) { extra = avatarDecor(state.id); glints = ''; }
       else if (state.id === 'halloween' && HALLOWEEN_NEON) { extra = avatarDecor('halloween-neon'); glints = ''; }
       else if (state.id === 'halloween') { extra = avatarDecor('halloween'); glints = ''; }
       ring.innerHTML = '<span class="seasonal-ring-glow"></span>' + extra + glints;
@@ -3256,6 +3390,422 @@
   }
 
   /* ══ 5) Halloween (v2): Neon-Grün, Lila & Orange + fliegende süße Geister, Fledermäuse & Glühpartikel ══ */
+  /* ══ Karneval / Fasching: metallisch glitzerndes Konfetti + Konfetti-Kanone per Tipp ══ */
+  function startKarneval(canvas) {
+    var c = setupCanvas(canvas);
+    if (!c) return;
+    var ctx = c.ctx;
+    var mobile = Math.min(c.W, c.H) < 600;
+    var time = 0;
+
+    // Champagner-Gold, Ina-Pink, Cyan, Rubinrot, Lavendel
+    var COLS = [
+      { base: '#f2cf7e', hi: '#fff6d8', lo: '#a8761f' },
+      { base: '#ff4fc0', hi: '#ffd0f0', lo: '#a8127a' },
+      { base: '#4fe3ff', hi: '#dcfbff', lo: '#1287b5' },
+      { base: '#f0395a', hi: '#ffc2cd', lo: '#9c1230' },
+      { base: '#c3a0ff', hi: '#f1e6ff', lo: '#7444c4' },
+      { base: '#ffe3a6', hi: '#fffaf0', lo: '#c49a45' }
+    ];
+
+    function mkPiece(i) {
+      var depth = Math.random();                 // 0 = fern/klein, 1 = nah/groß
+      var sz = (mobile ? 4.2 : 5) + depth * (mobile ? 4.6 : 6);
+      return {
+        x: Math.random() * c.W,
+        y: Math.random() * c.H,
+        w: sz * (0.55 + Math.random() * 0.25),
+        h: sz * (1.15 + Math.random() * 0.35),
+        vy: (mobile ? 16 : 18) + depth * 22 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 8,
+        sway: 8 + Math.random() * 16,
+        swf: 0.5 + Math.random() * 0.7,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 1.6,
+        flip: Math.random() * Math.PI * 2,
+        vflip: (2.2 + Math.random() * 3.2) * (Math.random() < 0.5 ? -1 : 1),
+        ph: Math.random() * Math.PI * 2,
+        kind: i % 3,                              // 0 Rechteck, 1 Raute, 2 Kreis
+        col: COLS[i % COLS.length],
+        op: 0.62 + depth * 0.34
+      };
+    }
+    var confetti = [];
+    var N = mobile ? 46 : 96;
+    for (var i = 0; i < N; i++) confetti.push(mkPiece(i));
+
+    // Zeichnet ein Konfetti-Stück mit 3D-Taumeln (Flip) + metallischem Glanz
+    function drawPiece(p, x, y, alpha) {
+      var fx = Math.cos(p.flip), fy = Math.cos(p.flip * 0.5 + p.ph);
+      var sx = Math.abs(fx) < 0.08 ? (fx < 0 ? -0.08 : 0.08) : fx;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, y);
+      ctx.rotate(p.rot);
+      ctx.scale(sx, 0.72 + 0.28 * Math.abs(fy));
+      var col = fx < 0 ? p.col.lo : p.col.base;   // Rückseite etwas dunkler → metallischer Eindruck
+      ctx.fillStyle = col;
+      var w = p.w, h = p.h;
+      if (p.kind === 0) {
+        ctx.fillRect(-w / 2, -h / 2, w, h);
+      } else if (p.kind === 1) {
+        ctx.beginPath();
+        ctx.moveTo(0, -h * 0.58); ctx.lineTo(w * 0.62, 0); ctx.lineTo(0, h * 0.58); ctx.lineTo(-w * 0.62, 0);
+        ctx.closePath(); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.ellipse(0, 0, w * 0.62, w * 0.62, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      // Glanzstreifen, wenn die Vorderseite zum Licht zeigt
+      var glint = Math.max(0, fx) * Math.max(0, fy);
+      if (glint > 0.35) {
+        ctx.globalAlpha = alpha * (glint - 0.35) * 1.35;
+        ctx.fillStyle = p.col.hi;
+        if (p.kind === 2) { ctx.beginPath(); ctx.arc(-w * 0.18, -w * 0.18, w * 0.24, 0, Math.PI * 2); ctx.fill(); }
+        else ctx.fillRect(-w * 0.32, -h * 0.42, w * 0.22, h * 0.84);
+      }
+      ctx.restore();
+    }
+
+    /* ── Easter Egg: Tipp auf freie Fläche → Konfetti-Kanone ── */
+    var shots = [], ribbons = [], flashes = [];
+    var SHOT_COLS = COLS;
+    function fireCannon(x, y) {
+      var n = mobile ? 42 : 64;
+      for (var k = 0; k < n; k++) {
+        var a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.15;
+        var sp = (mobile ? 230 : 300) * (0.45 + Math.random() * 0.75);
+        var sz = (mobile ? 4.5 : 5.5) + Math.random() * 4.5;
+        shots.push({
+          x: x, y: y,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40,
+          w: sz * 0.62, h: sz * 1.25,
+          rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 10,
+          flip: Math.random() * Math.PI * 2, vflip: (5 + Math.random() * 7) * (Math.random() < 0.5 ? -1 : 1),
+          ph: Math.random() * Math.PI * 2,
+          kind: k % 3, col: SHOT_COLS[(k + Math.floor(Math.random() * 3)) % SHOT_COLS.length],
+          age: 0, life: 2.2 + Math.random() * 0.9
+        });
+      }
+      var nr = mobile ? 5 : 7;
+      var rcols = ['#f2cf7e', '#ff4fc0', '#4fe3ff', '#c3a0ff', '#f0395a'];
+      for (var r = 0; r < nr; r++) {
+        var ra = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 0.9;
+        var rsp = (mobile ? 260 : 330) * (0.55 + Math.random() * 0.5);
+        ribbons.push({
+          x: x, y: y, vx: Math.cos(ra) * rsp, vy: Math.sin(ra) * rsp - 60,
+          rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 5,
+          len: (mobile ? 26 : 32) + Math.random() * 16,
+          curl: 3.2 + Math.random() * 1.4,
+          dir: Math.random() < 0.5 ? -1 : 1,
+          col: rcols[r % rcols.length],
+          age: 0, life: 2.6 + Math.random() * 0.8,
+          ph: Math.random() * Math.PI * 2
+        });
+      }
+      flashes.push({ x: x, y: y, age: 0 });
+      if (shots.length > 260) shots.splice(0, shots.length - 260);
+      if (ribbons.length > 28) ribbons.splice(0, ribbons.length - 28);
+      if (flashes.length > 6) flashes.shift();
+    }
+    function onKarnevalTap(e) {
+      if (state.id !== 'karneval' || reduceMotion) return;
+      if (e.isPrimary === false) return;
+      var tg = e.target;
+      if (tg && tg.nodeType !== 1) tg = tg.parentElement;
+      if (tg && tg.closest && tg.closest('a, button, input, textarea, select, label, summary, [role="button"], [role="link"], [onclick], .link-card, .btn, .social-link, .social-links, .lang-switch, .language-switch')) return;
+      var rect = canvas.getBoundingClientRect();
+      fireCannon(e.clientX - rect.left, e.clientY - rect.top);
+    }
+    window.addEventListener('pointerdown', onKarnevalTap, { passive: true });
+
+    function drawRibbon(rb, alpha) {
+      // kleine geringelte Luftschlange: kurzes Band, das in einen Ringel ausläuft
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(rb.x, rb.y);
+      ctx.rotate(rb.rot);
+      var L = rb.len, segs = 30;
+      var sway = Math.sin(rb.age * 7 + rb.ph) * 0.22;
+      var endY = -L * 0.5, R0 = L * 0.2;
+      var ccx = rb.dir * R0, ccy = endY;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(rb.dir * L * 0.1, endY * 0.5, 0, endY);
+      for (var s2 = 1; s2 <= segs; s2++) {
+        var v2 = s2 / segs;
+        var ang2 = Math.PI - rb.dir * v2 * rb.curl * Math.PI + sway;
+        var rr2 = R0 * (1 - v2 * 0.72);
+        ctx.lineTo(ccx + Math.cos(ang2) * rr2, ccy + Math.sin(ang2) * rr2);
+      }
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(20,4,34,.35)';
+      ctx.lineWidth = 4.2;
+      ctx.stroke();
+      ctx.strokeStyle = rb.col;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,.5)';
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* ── Karneval: knackiger, lebendiger Funkelrand um Inas Profilbild (statt verschwommenem Lichtring) ── */
+    var portrait = null;
+    function portraitCircle() {
+      if (!portrait || !portrait.isConnected) portrait = document.querySelector('#home img.profile-img');
+      if (!portrait) return null;
+      var r = portrait.getBoundingClientRect();
+      if (r.width < 20) return null;
+      var cv = canvas.getBoundingClientRect();
+      return { x: r.left - cv.left + r.width / 2, y: r.top - cv.top + r.height / 2, r: r.width / 2 };
+    }
+    var PRISM = ['#fff1c4', '#f2cf7e', '#ff4fc0', '#ff8fd8', '#5cecff', '#b8f6ff', '#f0395a', '#ff7a90', '#c3a0ff'];
+    function prismColor(u) {
+      u = u - Math.floor(u);
+      var n = PRISM.length, fpos = u * n, i = Math.floor(fpos), t = fpos - i;
+      var a = PRISM[i % n], b = PRISM[(i + 1) % n];
+      function h(c, k) { return parseInt(c.substr(1 + k * 2, 2), 16); }
+      var rr = Math.round(h(a, 0) + (h(b, 0) - h(a, 0)) * t), gg = Math.round(h(a, 1) + (h(b, 1) - h(a, 1)) * t), bb = Math.round(h(a, 2) + (h(b, 2) - h(a, 2)) * t);
+      return 'rgb(' + rr + ',' + gg + ',' + bb + ')';
+    }
+    function drawPrismRim(pc) {
+      var R = pc.r + 2.2, segs = mobile ? 60 : 90;
+      var rot = reduceMotion ? 0.08 : time * 0.11;          // langsame, elegante Drehung
+      ctx.save();
+      ctx.lineCap = 'butt';
+      // feine dunkle Kontur direkt außen, damit der Prisma-Rand auf jedem Hintergrund gestochen scharf steht
+      ctx.strokeStyle = 'rgba(14, 3, 26, .55)';
+      ctx.lineWidth = 4.2;
+      ctx.beginPath(); ctx.arc(pc.x, pc.y, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 2.4;
+      for (var i = 0; i < segs; i++) {
+        var a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1.08) / segs) * Math.PI * 2;
+        ctx.strokeStyle = prismColor(i / segs + rot);
+        ctx.beginPath(); ctx.arc(pc.x, pc.y, R, a0, a1); ctx.stroke();
+      }
+      // wandernde Glanzlichter auf dem Metallrand
+      var shineN = 3;
+      for (var sN = 0; sN < shineN; sN++) {
+        var sa = (reduceMotion ? 0.6 : time * 0.9) + sN * (Math.PI * 2 / shineN);
+        var span = 0.22;
+        ctx.strokeStyle = 'rgba(255,255,255,.92)';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.arc(pc.x, pc.y, R - 0.2, sa - span, sa + span); ctx.stroke();
+      }
+      // hauchfeine weiße Innenlinie zwischen Bildrand und Prisma
+      ctx.strokeStyle = 'rgba(255,255,255,.5)';
+      ctx.lineWidth = 0.6;
+      ctx.beginPath(); ctx.arc(pc.x, pc.y, pc.r + 0.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    var SPARK_COLS = ['#fff4cf', '#ffffff', '#ffd0f0', '#bff6ff', '#ffc2cd', '#e6d4ff', '#f2cf7e'];
+    var rimSparks = [], rimTrails = [];
+    var nSparks = mobile ? 18 : 28;
+    for (var rs = 0; rs < nSparks; rs++) {
+      rimSparks.push({
+        a: (rs / nSparks) * Math.PI * 2 + Math.random() * 0.2,
+        va: (0.16 + Math.random() * 0.14) * (rs % 5 === 0 ? -1 : 1),
+        d: 7 + Math.random() * 13,                         // Abstand außerhalb des Prisma-Rands
+        bob: 1.5 + Math.random() * 2.5, bobf: 0.8 + Math.random() * 0.9,
+        size: (mobile ? 3.6 : 4.2) + Math.random() * (mobile ? 3.0 : 3.8),
+        tw: Math.random() * Math.PI * 2, twf: 2.2 + Math.random() * 2.6,
+        rot: Math.random() * Math.PI,
+        kind: rs % 4,                                      // 0/3 Glitzerstern, 1 Konfetti-Fleck, 2 Schimmer-Burst
+        col: SPARK_COLS[rs % SPARK_COLS.length],
+        drift: 0, driftLife: 0
+      });
+    }
+    function star4Path(r) {
+      ctx.beginPath();
+      for (var k = 0; k < 8; k++) {
+        var rr = k % 2 ? r * 0.3 : r, an = k * Math.PI / 4 - Math.PI / 2;
+        var px = Math.cos(an) * rr, py = Math.sin(an) * rr;
+        if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+      }
+      ctx.closePath();
+    }
+    function drawRimSparkles(pc) {
+      var base = pc.r + 3.6;
+      // kleine Funkelspuren, die sanft nach außen wegdriften
+      for (var t = 0; t < rimTrails.length; t++) {
+        var tr = rimTrails[t], tl = 1 - tr.age / tr.life;
+        if (tl <= 0) continue;
+        ctx.save();
+        ctx.globalAlpha = tl * 0.85;
+        ctx.translate(tr.x, tr.y);
+        ctx.rotate(tr.rot);
+        ctx.fillStyle = tr.col;
+        star4Path(tr.size * (0.4 + 0.6 * tl));
+        ctx.fill();
+        ctx.restore();
+      }
+      for (var i = 0; i < rimSparks.length; i++) {
+        var sp = rimSparks[i];
+        var twk = reduceMotion ? 0.85 : 0.5 + 0.5 * Math.sin(time * sp.twf + sp.tw);
+        var dd = base + sp.d + (reduceMotion ? 0 : Math.sin(time * sp.bobf + sp.tw) * sp.bob) + sp.drift;
+        // nie über Inas Gesicht: Mindestabstand außerhalb des Bildrands
+        if (dd < pc.r + 5) dd = pc.r + 5;
+        var x = pc.x + Math.cos(sp.a) * dd, y = pc.y + Math.sin(sp.a) * dd;
+        var sz = sp.size * (0.55 + 0.45 * twk);
+        ctx.save();
+        ctx.globalAlpha = 0.35 + 0.65 * twk;
+        ctx.translate(x, y);
+        ctx.rotate(sp.rot + (reduceMotion ? 0 : time * 0.6));
+        if (sp.kind === 1) {
+          // knackiger Konfetti-Fleck mit hellem Glanzstreifen
+          ctx.fillStyle = sp.col;
+          ctx.fillRect(-sz * 0.42, -sz * 0.72, sz * 0.84, sz * 1.44);
+          ctx.fillStyle = 'rgba(255,255,255,.75)';
+          ctx.fillRect(-sz * 0.26, -sz * 0.6, sz * 0.16, sz * 1.2);
+        } else if (sp.kind === 2) {
+          // winziger glänzender Schimmer-Burst: heller Kern + feine Strahlen
+          ctx.strokeStyle = sp.col;
+          ctx.lineWidth = 0.9;
+          ctx.lineCap = 'round';
+          for (var q = 0; q < 8; q++) {
+            var an = q * Math.PI / 4, l0 = sz * 0.45, l1 = sz * (q % 2 ? 1.05 : 1.6);
+            ctx.beginPath(); ctx.moveTo(Math.cos(an) * l0, Math.sin(an) * l0); ctx.lineTo(Math.cos(an) * l1, Math.sin(an) * l1); ctx.stroke();
+          }
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(0, 0, sz * 0.36, 0, Math.PI * 2); ctx.fill();
+        } else {
+          // 4-zackiger Glitzerstern mit weißem Kern
+          ctx.fillStyle = sp.col;
+          star4Path(sz * 1.35);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,.95)';
+          ctx.beginPath(); ctx.arc(0, 0, sz * 0.26, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+        sp._x = x; sp._y = y; sp._sz = sz;
+      }
+    }
+    var trailTimer = 0;
+    function stepRim(dt) {
+      for (var i = 0; i < rimSparks.length; i++) {
+        var sp = rimSparks[i];
+        sp.a += sp.va * dt;
+        if (sp.driftLife > 0) {
+          sp.driftLife -= dt;
+          sp.drift += 14 * dt;
+          if (sp.driftLife <= 0) sp.drift = 0;
+        }
+      }
+      trailTimer -= dt;
+      if (trailTimer <= 0) {
+        trailTimer = 0.16 + Math.random() * 0.14;
+        var src = rimSparks[Math.floor(Math.random() * rimSparks.length)];
+        if (src && src._x !== undefined) {
+          rimTrails.push({ x: src._x, y: src._y, vx: (src._x - lastPc.x) * 0.22, vy: (src._y - lastPc.y) * 0.22, size: src._sz, rot: src.rot, col: src.col, age: 0, life: 0.9 + Math.random() * 0.5 });
+          if (src.driftLife <= 0 && Math.random() < 0.35) { src.driftLife = 1.2; src.drift = 0; }
+        }
+        if (rimTrails.length > 26) rimTrails.splice(0, rimTrails.length - 26);
+      }
+      for (var t = rimTrails.length - 1; t >= 0; t--) {
+        var tr = rimTrails[t];
+        tr.age += dt;
+        if (tr.age >= tr.life) { rimTrails.splice(t, 1); continue; }
+        tr.x += tr.vx * dt; tr.y += tr.vy * dt;
+        tr.rot += 1.5 * dt;
+      }
+    }
+    var lastPc = { x: 0, y: 0 };
+    function drawRim() {
+      var pc = portraitCircle();
+      if (!pc) return;
+      lastPc = pc;
+      drawPrismRim(pc);
+      drawRimSparkles(pc);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, c.W, c.H);
+      for (var i = 0; i < confetti.length; i++) {
+        var p = confetti[i];
+        var x = p.x + Math.sin(time * p.swf + p.ph) * p.sway;
+        drawPiece(p, x, p.y, p.op);
+      }
+      drawRim();
+      for (var q = 0; q < flashes.length; q++) {
+        var fl = flashes[q], kk = fl.age / 0.45;
+        if (kk >= 1) continue;
+        ctx.save();
+        ctx.globalAlpha = (1 - kk) * 0.75;
+        ctx.strokeStyle = '#fff1cf';
+        ctx.lineWidth = 2.4 * (1 - kk) + 0.4;
+        ctx.beginPath(); ctx.arc(fl.x, fl.y, 6 + kk * 34, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = (1 - kk) * 0.35;
+        ctx.fillStyle = '#ffd6f2';
+        ctx.beginPath(); ctx.arc(fl.x, fl.y, 16 * (1 - kk), 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      for (var b = 0; b < ribbons.length; b++) {
+        var rb = ribbons[b];
+        drawRibbon(rb, Math.max(0, Math.min(1, (rb.life - rb.age) / 0.7)));
+      }
+      for (var u = 0; u < shots.length; u++) {
+        var sp = shots[u];
+        drawPiece(sp, sp.x, sp.y, 0.96 * Math.max(0, Math.min(1, (sp.life - sp.age) / 0.6)));
+      }
+    }
+
+    function step(dt) {
+      time += dt;
+      for (var i = 0; i < confetti.length; i++) {
+        var p = confetti[i];
+        p.y += p.vy * dt;
+        p.x += p.vx * dt;
+        p.rot += p.vrot * dt;
+        p.flip += p.vflip * dt;
+        if (p.y > c.H + 16) { p.y = -16; p.x = Math.random() * c.W; }
+        if (p.x < -24) p.x = c.W + 24;
+        if (p.x > c.W + 24) p.x = -24;
+      }
+      for (var u = shots.length - 1; u >= 0; u--) {
+        var s = shots[u];
+        s.age += dt;
+        if (s.age > s.life || s.y > c.H + 24) { shots.splice(u, 1); continue; }
+        s.vy += 330 * dt;                                   // Schwerkraft
+        var drag = Math.pow(0.22, dt);                       // Luftwiderstand → sanftes Flattern
+        s.vx *= drag;
+        if (s.vy > 0) s.vy *= Math.pow(0.5, dt);
+        s.x += (s.vx + Math.sin(s.age * 6 + s.ph) * 22) * dt;
+        s.y += s.vy * dt;
+        s.rot += s.vrot * dt;
+        s.flip += s.vflip * dt;
+      }
+      for (var b = ribbons.length - 1; b >= 0; b--) {
+        var rb = ribbons[b];
+        rb.age += dt;
+        if (rb.age > rb.life || rb.y > c.H + 40) { ribbons.splice(b, 1); continue; }
+        rb.vy += 260 * dt;
+        rb.vx *= Math.pow(0.25, dt);
+        if (rb.vy > 0) rb.vy *= Math.pow(0.42, dt);
+        rb.x += rb.vx * dt;
+        rb.y += rb.vy * dt;
+        rb.rot += rb.vrot * dt;
+      }
+      for (var q = flashes.length - 1; q >= 0; q--) { flashes[q].age += dt; if (flashes[q].age > 0.45) flashes.splice(q, 1); }
+      stepRim(dt);
+      draw();
+    }
+
+    if (reduceMotion) {
+      // ruhende, statische Konfetti-Akzente
+      for (var m = 0; m < confetti.length; m++) { confetti[m].flip = 0.3; }
+    }
+    loop(step, draw);
+    var pimg = document.querySelector('#home img.profile-img');
+    if (pimg && !pimg.complete) pimg.addEventListener('load', function () { draw(); });
+    setTimeout(function () { if (reduceMotion) draw(); }, 400);
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { c.resize(); draw(); }, 150); });
+    window.addEventListener('scroll', function () { if (reduceMotion) draw(); }, { passive: true });
+  }
+
   function startHalloween(canvas) {
     var c = setupCanvas(canvas);
     if (!c) return;

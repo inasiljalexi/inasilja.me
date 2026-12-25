@@ -709,3 +709,90 @@ html[data-season="birthday"] #home img.profile-img { animation-name: seasonalBir
 @media (prefers-reduced-motion: reduce) {
   .seasonal-awave, .seasonal-awave-core, .es-ear-l, .es-ear-r, .es-eye, .es-lid { animation: none !important; }
 }
+
+/* ══ 6) Karneval / Fasching (11.11. + Weiberfastnacht bis Veilchendienstag) ══
+   Glamouröser Kölner Karneval: königliche Pflaume-Violett-Nacht mit Champagner-Gold,
+   Ina-Magenta & Elektro-Cyan, metallisches Konfetti und geringelte Luftschlangen. */
+html[data-season="karneval"] #starfield {
+  background:
+    radial-gradient(115% 48% at 50% -8%, rgba(255, 222, 160, .24) 0%, rgba(255, 190, 130, .08) 42%, rgba(255, 190, 130, 0) 72%),
+    radial-gradient(80% 46% at 6% 30%, rgba(255, 60, 185, .26) 0%, rgba(255, 60, 185, 0) 70%),
+    radial-gradient(80% 46% at 96% 36%, rgba(60, 220, 255, .20) 0%, rgba(60, 220, 255, 0) 70%),
+    radial-gradient(100% 50% at 50% 110%, rgba(150, 60, 210, .34) 0%, rgba(110, 40, 170, .12) 48%, rgba(110, 40, 170, 0) 76%),
+    linear-gradient(180deg, #12061f 0%, #1d0a30 30%, #2a0f42 58%, #220c38 80%, #140722 100%);
+  background-size: auto;
+  animation: none;
+}
+html[data-season="karneval"] .seasonal-glow {
+  background:
+    radial-gradient(110% 42% at 50% -6%, rgba(255, 228, 176, .20) 0%, rgba(255, 200, 150, .06) 46%, rgba(255, 200, 150, 0) 74%),
+    radial-gradient(60% 34% at 0% 100%, rgba(255, 80, 195, .16) 0%, rgba(255, 80, 195, 0) 70%),
+    radial-gradient(60% 34% at 100% 100%, rgba(80, 225, 255, .13) 0%, rgba(80, 225, 255, 0) 70%);
+}
+html[data-season="karneval"] #home,
+html[data-season="karneval"] .footer-links {
+  text-shadow: 0 1px 10px rgba(18, 4, 32, .7), 0 0 18px rgba(30, 8, 50, .4);
+}
+
+/* Luftschlangen in den oberen Ecken – hinter dem Inhalt, weichen Badge & Sprachumschalter aus */
+.seasonal-karneval-streamers { overflow: hidden; }
+.seasonal-karneval-streamers .ks-side {
+  position: absolute;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px rgba(255, 210, 140, .28));
+}
+.seasonal-karneval-streamers .ks-left {
+  left: 0;
+  top: 0;
+  width: 118px;
+  height: 260px;
+}
+.seasonal-karneval-streamers .ks-right {
+  right: 0;
+  top: 0;
+  width: 132px;
+  height: 280px;
+}
+@media (min-width: 600px) {
+  .seasonal-karneval-streamers .ks-left  { width: 150px; height: 330px; }
+  .seasonal-karneval-streamers .ks-right { width: 170px; height: 360px; }
+}
+.seasonal-karneval-streamers .ks-ribbon {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+.seasonal-karneval-streamers .ks-sway-a { animation: ksSwayA 6.4s ease-in-out infinite; }
+.seasonal-karneval-streamers .ks-sway-b { animation: ksSwayB 7.6s ease-in-out infinite; }
+.seasonal-karneval-streamers .ks-sway-c { animation: ksSwayA 8.8s ease-in-out infinite; }
+@keyframes ksSwayA { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.8deg); } }
+@keyframes ksSwayB { 0%, 100% { transform: rotate(2.6deg) translateX(1px); } 50% { transform: rotate(-2.2deg) translateX(-1px); } }
+
+/* Profilbild: eigener Konfetti-Rahmen statt generischem Leuchtring */
+html[data-season="karneval"] .seasonal-ring-glow,
+html[data-season="karneval"] .seasonal-ring::before { display: none; }
+/* Kein verschwommener Halo mehr: drop-shadow/box-shadow entfernt – Funkelrand kommt gestochen scharf vom Canvas */
+.seasonal-adecor-karneval { filter: none; }
+html[data-season="karneval"] #home img.profile-img {
+  animation: none;
+  box-shadow: none;
+}
+.seasonal-ktwinkle { animation: seasonalKtwinkle 3.1s ease-in-out infinite; }
+@keyframes seasonalKtwinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(.86); } }
+
+/* Badge */
+html[data-season="karneval"] .seasonal-badge {
+  background: color-mix(in srgb, #2a0b40 62%, transparent);
+  border-color: rgba(255, 222, 160, .82);
+  box-shadow: 0 0 16px rgba(255, 206, 130, .45), 0 0 10px rgba(255, 80, 195, .35), inset 0 0 10px rgba(120, 230, 255, .16);
+  text-shadow: 0 0 8px rgba(255, 220, 170, .9);
+}
+html[data-season="karneval"] .seasonal-badge-icon {
+  color: #ffe2a6;
+  filter: drop-shadow(0 0 5px rgba(255, 210, 130, .95)) drop-shadow(0 0 8px rgba(255, 90, 200, .45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-karneval-streamers .ks-ribbon,
+  .seasonal-ktwinkle { animation: none !important; }
+}
